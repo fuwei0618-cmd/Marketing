@@ -702,6 +702,7 @@ if(!S.v1130a){S.track=S.track||[];const T=id=>S.track.find(x=>x.id===id);const Z
  const t23=T(23);if(t23){[ZP,BS].forEach(id=>{if(!t23.sc.includes(id))t23.sc.push(id)});const FA={n:"中平 A4 DM",u:"dm/a4_veg_sangu_zp.png",s:[ZP]},FB={n:"寶山 A4 DM",u:"dm/a4_veg_sangu_bs.png",s:[BS]};[FA,FB].forEach(f=>{if(!t23.files.some(y=>y.u===f.u))t23.files.push(f)})}
  if(!T(25))S.track.push({id:25,m:"2026-11",sc:[ZP,BS],t:"首次加 LINE 好友送蔬菜 1 包（任選）",st:"進行中",cost:"蔬菜成本 × 兌換數",goal:"LINE 好友數",rev:"",acost:"",res:"",arev:"",next:"",log:"11/30 新增",files:[{n:"中平 A4 DM",u:"dm/a4_veg_sangu_zp.png",s:[ZP]},{n:"寶山 A4 DM",u:"dm/a4_veg_sangu_bs.png",s:[BS]}]});
  S.v1130a=1}
+if(!S.v1201a){const x=(S.track||[]).find(y=>y.id===23);if(x)x.t="LINE 訂餐；滿百高麗菜 $10；滿 $200 送高麗菜";S.v1201a=1}
 if(!S.v1014b){const O="韓式炒泡麵-寶山店",N="韓殿炒泡麵-寶山店";
  S.stores.forEach(st=>{if(st.brand==="韓式炒泡麵")st.brand="韓殿炒泡麵";if(st.id===O)st.id=N});
  (S.materials||[]).forEach(m=>{if(m.store===O)m.store=N});(S.campaigns||[]).forEach(c=>{if(c.brand==="韓式炒泡麵")c.brand="韓殿炒泡麵";if(c.exclude)c.exclude=c.exclude.map(x=>x===O?N:x)});
@@ -1043,7 +1044,7 @@ const actWord=(t,c)=>{t=t.replace(/^(每月)?輪替[：:].*$/,"每月優惠飲�
   t=t.replace(/(每消費\s*\$?100|滿\s*\$?100)\s*/g,"滿百").replace(/滿百送紅茶\s*\$(\d+)\s*折價券/,"滿百送 $$$1 紅茶").replace(/滿百送\s*\$(\d+)\s*紅茶折價券/,"滿百送 $$$1 紅茶").replace(/滿百送\s*\$(\d+)$/,"滿百送 $$$1");
   return t};
 const LINE_U={tg:"https://lin.ee/p25p2i0",la:"https://lin.ee/PQPGOHf",zp:"https://lin.ee/ZTeaIaC",bs3:"https://lin.ee/WjWDW0s",bs:"https://lin.ee/ply5QWc",df:"https://lin.ee/w57TDaE"};
-const CABP="\n\n冬季好禮\n滿 $100 高麗菜 1 包 $10\n或\n滿 $200 送高麗菜 1 包";
+const CABP="\n\n冬季好禮（LINE 訂餐）\nLINE 訂餐滿 $100 高麗菜 1 包 $10\n或\nLINE 訂餐滿 $200 送高麗菜 1 包";
 const TEAP="加入紅茶大苑 LINE 好友🎉\n首次加入送紅茶鮮奶（L）一杯！\n每月新品、優惠活動第一時間通知你\n雲端點餐滿 $100 送 $30，免排隊直接取餐";
 const SGP="加入三顧茅廬 LINE 好友🎉\n首次加入就送蔬菜 1 包（任選）！\n傳 LINE 訊息就能先點餐，到店免等待\n\n冬季加購\n高麗菜 1 包 $30、2 包 $50"+CABP;
 const CABF=n=>`加入${n} LINE 好友🎉\n首次加入就送高麗菜 1 包！\n最新優惠、活動第一時間通知你`+CABP;
@@ -1052,15 +1053,15 @@ var GMAP={ // Google 地圖：網站欄、QR 相片、貼文（按鈕「瞭解�
  "紅茶大苑-壽昌店":{d:"11/28",web:"order",img:"dm/gbp_qr_shouchang.png",post:TEAP,line:LINE_U.tg},
  "紅茶大苑-龍安店":{d:"11/28",web:"order",img:"dm/gbp_qr_tea_la.png",post:TEAP,line:LINE_U.la},
  "韓式豆腐鍋-壽昌店":{d:"11/28",web:"order",img:"dm/gbp_qr_doufu.png",post:"加入李氏韓式豆腐鍋 LINE 好友🎉\n加好友後每消費 $100，送 $20 紅茶大苑折價券！\n雲端點餐每消費 $100，送 $10 紅茶大苑折價券，免排隊直接取餐\n折價券壽昌、國鼎、龍安紅茶大苑皆可使用",line:LINE_U.df},
- "韓殿炒泡麵-寶山店":{d:"11/28",web:"order",img:"dm/gbp_qr_handian.png",post:"加入韓殿 LINE 好友🎉\n最新優惠、活動第一時間通知你\n雲端點餐免排隊，到店直接取餐"+CABP,line:LINE_U.bs},
- "拾串關東煮-寶山店":{d:"11/28",web:LINE_U.bs,img:"dm/gbp_qr_shichuan_bs.png",post:CABF("拾串"),line:LINE_U.bs,todo:"貼文要改成「首次加入就送高麗菜」版"},
- "拾串關東煮-龍安店":{d:"11/28",web:LINE_U.la,img:"dm/gbp_qr_shichuan_la.png",post:CABF("拾串"),line:LINE_U.la,todo:"貼文要改成「首次加入就送高麗菜」版"},
+ "韓殿炒泡麵-寶山店":{d:"11/28",web:"order",img:"dm/gbp_qr_handian.png",todo:"貼文冬季好禮要改成 LINE 訂餐版",post:"加入韓殿 LINE 好友🎉\n最新優惠、活動第一時間通知你\n雲端點餐免排隊，到店直接取餐"+CABP,line:LINE_U.bs},
+ "拾串關東煮-寶山店":{d:"11/28",web:LINE_U.bs,img:"dm/gbp_qr_shichuan_bs.png",post:CABF("拾串"),line:LINE_U.bs,todo:"貼文要改成加好友送高麗菜＋LINE 訂餐版"},
+ "拾串關東煮-龍安店":{d:"11/28",web:LINE_U.la,img:"dm/gbp_qr_shichuan_la.png",post:CABF("拾串"),line:LINE_U.la,todo:"貼文要改成加好友送高麗菜＋LINE 訂餐版"},
  "東北少帥麻辣拌-龍安店":{d:"",why:"等明信片驗證",web:LINE_U.la,img:"",img2:"dm/gbp_qr_shaoshuai.png",post:CABF("哨帥"),line:LINE_U.la},
- "三顧茅廬滷味-中平店":{d:"11/28",web:LINE_U.zp,img:"dm/gbp_qr_sangu_zp.png",post:SGP,line:LINE_U.zp,todo:"貼文要改成加好友送蔬菜版"},
- "三顧茅廬滷味-寶山店":{d:"11/28",web:LINE_U.bs3,img:"dm/gbp_qr_sangu_bs.png",post:SGP,line:LINE_U.bs3,todo:"貼文要改成加好友送蔬菜版"},
+ "三顧茅廬滷味-中平店":{d:"11/28",web:LINE_U.zp,img:"dm/gbp_qr_sangu_zp.png",post:SGP,line:LINE_U.zp,todo:"貼文要改成加好友送蔬菜＋LINE 訂餐版"},
+ "三顧茅廬滷味-寶山店":{d:"11/28",web:LINE_U.bs3,img:"dm/gbp_qr_sangu_bs.png",post:SGP,line:LINE_U.bs3,todo:"貼文要改成加好友送蔬菜＋LINE 訂餐版"},
  "一口煎餃-龍安店":{d:"",why:"地圖二選一未定"}};
 const gIco=ids=>ids.filter(Boolean).map(id=>{const g=GMAP[id];return g&&g.img?`<a class="gbi" href="${DMU({u:g.img,n:"Google QR"})}" title="Google 地圖 QR（${esc(g.d)} 完成）">G</a>`:`<span class="gbi off" title="Google：${esc(g&&g.why||"還沒做")}">G</span>`}).join("");
-const DMU=f=>/^(dm|assets|img)\/.*\.(png|jpe?g)$/i.test(f.u)?esc(`dm.html?f=${encodeURIComponent(f.u)}&n=${encodeURIComponent(f.n)}&r=9`):esc(f.u);
+const DMU=f=>/^(dm|assets|img)\/.*\.(png|jpe?g)$/i.test(f.u)?esc(`dm.html?f=${encodeURIComponent(f.u)}&n=${encodeURIComponent(f.n)}&r=10`):esc(f.u);
 function storeActs(id,mode){
   const seen=new Set();const cell={};ACT_COLS.forEach(c=>cell[c]=[]);let push=false;
   (S.track||[]).filter(x=>["進行中","可以進行"].includes(x.st)&&!/到店免等待|認領|驗證/.test(x.t)&&!x.sc.includes("all")&&x.sc.includes(id))
