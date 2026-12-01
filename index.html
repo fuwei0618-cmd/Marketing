@@ -13,6 +13,8 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;-webkit-text-size-adjust:100%}[hidden]{display:none!important}.gbi{display:inline-block;width:17px;height:17px;border-radius:50%;background:#4285f4;color:#fff!important;font:700 11px/17px sans-serif;text-align:center;text-decoration:none;margin-right:3px;vertical-align:middle}.gbi.off{background:#c8ccd2}
+.dmn{display:inline-block;min-width:16px;height:16px;padding:0 3px;box-sizing:border-box;border-radius:8px;background:#16416c;color:#fff!important;font:700 10px/16px sans-serif;text-align:center;text-decoration:none;margin-left:3px;vertical-align:1px}
+.dmleg{margin-top:10px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.dmleg>div{display:flex;flex-wrap:wrap;gap:4px 14px;width:100%}.dmleg a{text-decoration:none;color:inherit;white-space:nowrap}.dmleg .dmn{margin:0 4px 0 0}.dmleg>div>.note{width:100%}@media(max-width:700px){.dmleg>div>a{width:100%}}
 </style>
 </head>
 <body>
@@ -125,6 +127,7 @@ a.lbtn{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weig
 .dmb:hover{background:#16416c;color:#fff}
 .dml{color:inherit;text-decoration:underline dotted 1.5px;text-underline-offset:3px}
 .dml:hover{text-decoration-style:solid}
+.gt .dml{white-space:nowrap}.gt .dmn,.gt .lineb{white-space:nowrap}
 .gmob{display:none}
 @media (max-width:700px){.gdesk{display:none}.gmob{display:block}}
 .gm-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
@@ -1079,7 +1082,8 @@ function storeActs(id,mode){
     else if(c==="雲端點餐")w=w.replace(/^滿百/,"");else if(c==="LINE 訂餐")w=w.replace(/^LINE 訂餐；/,"");
     if(!cell[c])return;const fs=(x.files||[]).filter(f=>!f.s||f.s.includes(id));
     const ok=`<span class="okb" title="有放">✔</span>`;
-    const h=w==="__OK__"?(fs.length?fs.map(f=>`<a href="${DMU(f)}" title="${esc(f.n)}">${ok}</a>`).join(" "):ok):fs.length?`<a class="dml" href="${DMU(fs[0])}" title="看 ${esc(fs[0].n)}">${esc(w).replace(/；/g,"<br>")}</a>`+fs.slice(1).map(f=>`<a class="dmb" href="${DMU(f)}" title="${esc(f.n)}">DM</a>`).join(""):esc(w);
+    const nb=fs.map(f=>`<a class="dmn" href="${DMU(f)}" title="DM ${dmN(f)}：${esc(f.n)}">${dmN(f)}</a>`).join("");
+    const h=w==="__OK__"?(fs.length?`<a href="${DMU(fs[0])}" title="${esc(fs[0].n)}">${ok}</a>`+nb:ok):fs.length?`<a class="dml" href="${DMU(fs[0])}" title="看 ${esc(fs[0].n)}">${esc(w).replace(/；/g,"<br>")}</a>`+nb:esc(w);
     cell[c].push({h,p:c==="雲端點餐"||/輪替/.test(t)})});
   const LB=`<span class="lineb" title="每月 LINE 推播">LINE</span>`;
   if(mode==="t"){const J=c=>cell[c].map(e=>e.h+(push&&e.p?LB:""));const pre=(l,c)=>J(c).map(h=>`<div><span class="note">${l}</span> ${h}</div>`);
@@ -1089,13 +1093,19 @@ function storeActs(id,mode){
   if(mode==="m"){const L={"首次":"LINE・首次加入","滿百首次":"LINE・滿百首次加入","店內 DM":"LINE・加入 DM","消費優惠":"消費優惠","LINE 訂餐":"LINE・訂餐","雲端點餐":"雲端點餐滿百"};
    const r=ACT_COLS.filter(c=>cell[c].length).map(c=>`<div class="ma"><div class="ml">${L[c]}</div><div>${cell[c].map(e=>e.h+(push&&e.p?LB:"")).join("<br>")}</div></div>`).join("");
    return r||`<div class="note" style="font-size:13px">暫無活動</div>`}
-  return ACT_COLS.map(c=>`<td style="font-size:13px;min-width:${c==="店內 DM"?"40px":/首次/.test(c)?"60px":/雲端/.test(c)?"64px":/訂餐/.test(c)?"84px":"90px"};vertical-align:top${/首次/.test(c)?";white-space:nowrap":""}${c==="店內 DM"?";text-align:center":""}">${cell[c].length?cell[c].map(e=>push&&e.p?`<span style="white-space:nowrap">${e.h}${LB}</span>`:e.h).join("<div style='height:4px'></div>"):`<span class="note">—</span>`}</td>`).join("");
+  return ACT_COLS.map(c=>`<td style="font-size:13px;min-width:${c==="店內 DM"?"40px":/首次/.test(c)?"60px":/雲端/.test(c)?"64px":/訂餐/.test(c)?"84px":"90px"};vertical-align:top${c==="店內 DM"?";text-align:center":""}">${cell[c].length?cell[c].map(e=>push&&e.p?`${e.h}${LB}`:e.h).join("<div style='height:4px'></div>"):`<span class="note">—</span>`}</td>`).join("");
 }
 var gmI=0;try{gmI=+localStorage.getItem("storeops-v1-gm")||0}catch(e){}
 function gmSel(i){gmI=i;try{localStorage.setItem("storeops-v1-gm",i)}catch(e){}render()}
 function gmobHTML(mob){const i=gmI===1?1:0;return `<div class="gmob"><div class="gm-tabs">${["數字","活動・DM"].map((l,j)=>`<button class="${j===i?"on":""}" onclick="gmSel(${j})">${l}</button>`).join("")}</div>
  ${i===0?`<table class="tight gm-num"><thead><tr><th>帳號</th><th class="c">目前</th><th class="c">目標</th><th class="c">還差</th><th class="c">期限</th><th class="c" colspan="2">每天增加<br>實際｜需要</th></tr></thead><tbody>${mob.map(m=>m.row).join("")}</tbody></table>`:`<table class="tight gm-num gm-act"><thead><tr><th>門市</th><th>LINE</th><th>消費優惠</th><th>雲端點餐滿百</th></tr></thead><tbody>${mob.map(m=>m.actT).join("")}</tbody></table>`}</div>`}
-function lineGoalCard(){
+const DMNM={"dm/a4_doufu.png":"豆腐鍋 A4 DM","dm/preorder_sangu_baoshan.png":"三顧寶山 LINE 預約點餐 DM","dm/preorder_sangu_zhongping.png":"三顧中平 LINE 預約點餐 DM","dm/tea_cloud_order_v2.png":"紅茶 雲端點餐 DM"};const DMDUP={"dm/cabbage_shaoshuai_la.png":"dm/cabbage_shichuan_la.png"};
+const DMPRINT={"dm/a4_veg_shichuan_la.png":[1,"拾串龍安 加好友＋紅茶券"],"dm/a4_veg_shaoshuai_la.png":[2,"哨帥龍安 加好友＋紅茶券"],"dm/cabbage_shichuan_la.png":[3,"冬季好禮 LINE 訂餐（拾串、哨帥各 1 張）"],"dm/a4_veg_baoshan.png":[4,"寶山 拾串・韓殿 加好友＋冬季好禮"],"dm/a4_veg_sangu_zp.png":[5,"三顧中平 加好友＋冬季好禮"],"dm/a4_veg_sangu_bs.png":[6,"三顧寶山 加好友＋冬季好禮"],"dm/cabbage_30_50.png":[7,"三顧高麗菜價格（中平、寶山各 1 張）"]};
+var DMNO={},DMLIST=[];const dmN=f=>{const u=DMDUP[f.u]||f.u;if(!(u in DMNO)){const p=DMPRINT[u];DMNO[u]=p?p[0]:8+DMLIST.filter(x=>!x.pr).length;DMLIST.push({n:p?p[1]:DMNM[u]||(/^img\/rot/.test(u)?"每月飲料輪替圖（LINE 推播用，不用印）":f.n),u,s:[...(f.s||[])],no:DMNO[u],pr:!!p})}else{const e=DMLIST.find(x=>x.u===u);(f.s||[]).forEach(id=>e.s.includes(id)||e.s.push(id))}return DMNO[u]};
+function dmLegend(){if(!DMLIST.length)return "";const lab=f=>{const st=f.pr?[]:(f.s||[]).map(id=>{const x=S.stores.find(y=>y.id===id);return x?x.brand.replace(/滷味|麻辣拌|關東煮|炒泡麵|韓式|大苑/g,"")+x.branch.replace("店",""):""}).filter(Boolean);return esc(f.n.replace(/（拾串・韓殿）/,""))+(st.length?`<span class="note">（${esc(st.join("、"))}）</span>`:"")};
+ const it=l=>l.sort((a,b)=>a.no-b.no).map(f=>`<a href="${DMU(f)}"><span class="dmn">${f.no}</span>${lab(f)}</a>`).join("");
+ return `<div class="dmleg"><b>DM 編號</b><span class="note">同一個號碼＝同一張 DM。1–7 就是 12/01 列印資料夾裡 01–07 那幾張</span><div><span class="note">這次要印：</span>${it(DMLIST.filter(f=>f.pr))}</div><div><span class="note">其他：</span>${it(DMLIST.filter(f=>!f.pr))}</div></div>`}
+function lineGoalCard(){DMNO={};DMLIST=[];
   const G=S.lineGoal||{},D=S.lineD||{},M=S.lineM||{};const day=d=>Math.round(new Date(d+"T00:00:00")/864e5);
   const td=day(new Date().toISOString().slice(0,10));const B="border-top:2px solid #c9dbef;";
   const mob=[];const rows=LINE_ACCS.map((k,i)=>{const g=G[k]||{};const ms=Object.keys(M[k]||{}).filter(m=>n(M[k][m])).sort();const last=ms[ms.length-1],first=ms[0];
@@ -1123,7 +1133,7 @@ function lineGoalCard(){
     const hd=head.replace(/__RS__/g,` rowspan="${1+Math.max(1,grp.length-1)}"`);
     return `<tr>${j===0?hd:j===1?noteTd(grp.length-1):""}${sCell.replace("<td ","<td"+sp)}${acts}</tr>`}).join("")+(grp.length===1?`<tr>${noteTd(1)}</tr>`:"")}).join("");
   return `<div class="card"><div class="brandhead" style="margin:0 0 6px;flex-wrap:wrap"><h3 style="white-space:nowrap">會員目標</h3><span class="note">紅色＝速度不夠；<span class="lineb" style="margin:0">LINE</span>＝每月 LINE 推播；<span class="dml">有底線</span>的活動和 ✔ 點了看 DM。活動從成效追蹤帶入，DM 也是在那邊加</span></div>
-  <div class="scroll gdesk"><table class="tight gt" style="width:100%"><thead><tr><th rowspan="3" class="stick">帳號</th><th class="c" rowspan="3">目前</th><th class="c" rowspan="3">目標人數</th><th class="c" rowspan="3">還差</th><th class="c" rowspan="3">期限</th><th class="c" rowspan="3">剩餘</th><th class="c" colspan="2" style="border-left:2px solid #c9dbef;border-right:2px solid #c9dbef;border-bottom:1px solid #c9dbef">每天增加人數</th><th class="c" colspan="${ACT_COLS.length+1}" style="border-bottom:1px solid #c9dbef">目前活動（<span class="gbi" style="cursor:default">G</span>＝Google 地圖 QR，灰色＝還沒做）</th></tr><tr><th class="c" rowspan="2" style="border-left:2px solid #c9dbef">實際</th><th class="c" rowspan="2" style="border-right:2px solid #c9dbef">需要</th><th rowspan="2">門市</th><th class="c" colspan="4" style="border-bottom:1px solid #c9dbef">LINE</th><th rowspan="2">消費優惠</th><th rowspan="2">雲端點餐<br>滿百</th></tr><tr><th>首次加入</th><th style="white-space:normal">滿百<br>首次加入</th><th class="c">加入<br>DM</th><th>訂餐</th></tr></thead><tbody>${rows}</tbody></table></div>${gmobHTML(mob)}</div>`;
+  <div class="scroll gdesk"><table class="tight gt" style="width:100%"><thead><tr><th rowspan="3" class="stick">帳號</th><th class="c" rowspan="3">目前</th><th class="c" rowspan="3">目標人數</th><th class="c" rowspan="3">還差</th><th class="c" rowspan="3">期限</th><th class="c" rowspan="3">剩餘</th><th class="c" colspan="2" style="border-left:2px solid #c9dbef;border-right:2px solid #c9dbef;border-bottom:1px solid #c9dbef">每天增加人數</th><th class="c" colspan="${ACT_COLS.length+1}" style="border-bottom:1px solid #c9dbef">目前活動（<span class="gbi" style="cursor:default">G</span>＝Google 地圖 QR，灰色＝還沒做）</th></tr><tr><th class="c" rowspan="2" style="border-left:2px solid #c9dbef">實際</th><th class="c" rowspan="2" style="border-right:2px solid #c9dbef">需要</th><th rowspan="2">門市</th><th class="c" colspan="4" style="border-bottom:1px solid #c9dbef">LINE</th><th rowspan="2">消費優惠</th><th rowspan="2">雲端點餐<br>滿百</th></tr><tr><th>首次加入</th><th style="white-space:normal">滿百<br>首次加入</th><th class="c">加入<br>DM</th><th>訂餐</th></tr></thead><tbody>${rows}</tbody></table></div>${gmobHTML(mob)}${dmLegend()}</div>`;
 }
 
 function growth(){
