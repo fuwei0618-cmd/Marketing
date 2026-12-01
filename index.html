@@ -190,6 +190,7 @@ form.add input,form.add select{flex:1 1 140px}
 
 /* compact pass */
 table.tight td,table.tight th{padding:2px 7px}
+table.gt td,table.gt th{padding:2px 5px}
 table.tight tr.brandrow td{padding:3px 8px}
 table.tight .num-in{height:22px}
 .num-in{padding:2px 6px}
@@ -708,8 +709,8 @@ if(!S.v1201b){const T=id=>(S.track||[]).find(x=>x.id===id);const A="拾串關東
  const t17=T(17);if(t17){t17.files=(t17.files||[]).filter(f=>!/a4_cab_/.test(f.u));[VA,VB].forEach(f=>t17.files.push(f))}
  const t23=T(23);if(t23){t23.files=(t23.files||[]).filter(f=>!/cabbage_(shichuan|handian)_bs/.test(f.u));t23.files.push(VC)}
  S.v1201b=1}
-if(!S.v1201c){const x=(S.track||[]).find(y=>y.id===23);if(x)x.t="LINE 訂餐；高麗菜；滿百 $10；滿200 免費";S.v1201c=1}
-if(!S.v1201a){const x=(S.track||[]).find(y=>y.id===23);if(x)x.t="LINE 訂餐；高麗菜；滿百 $10；滿200 免費";S.v1201a=1}
+if(!S.v1201c){const x=(S.track||[]).find(y=>y.id===23);if(x)x.t="LINE 訂餐；高麗菜；滿百 $10；滿200 送1包";S.v1201c=1}
+if(!S.v1201a){const x=(S.track||[]).find(y=>y.id===23);if(x)x.t="LINE 訂餐；高麗菜；滿百 $10；滿200 送1包";S.v1201a=1}
 if(!S.v1014b){const O="韓式炒泡麵-寶山店",N="韓殿炒泡麵-寶山店";
  S.stores.forEach(st=>{if(st.brand==="韓式炒泡麵")st.brand="韓殿炒泡麵";if(st.id===O)st.id=N});
  (S.materials||[]).forEach(m=>{if(m.store===O)m.store=N});(S.campaigns||[]).forEach(c=>{if(c.brand==="韓式炒泡麵")c.brand="韓殿炒泡麵";if(c.exclude)c.exclude=c.exclude.map(x=>x===O?N:x)});
@@ -1044,8 +1045,8 @@ let growG="品牌";
 const ACC_STORES={"紅茶大苑-壽昌、國鼎店":["紅茶大苑-國鼎店","紅茶大苑-壽昌店"],"龍安美食（拾串、少帥、紅茶大苑、哨帥）":["紅茶大苑-龍安店","拾串關東煮-龍安店","東北少帥麻辣拌-龍安店","一口煎餃-龍安店"],"韓殿炒泡麵、拾串關東煮（寶山店）":["拾串關東煮-寶山店","韓殿炒泡麵-寶山店"],"李氏韓式豆腐鍋-桃園壽昌":["韓式豆腐鍋-壽昌店"],"三顧茅廬 桃園寶山店":["三顧茅廬滷味-寶山店"],"三顧茅廬-桃園中平店":["三顧茅廬滷味-中平店"]};
 const md=d=>d?`${+d.slice(5,7)}/${+d.slice(8,10)}`:"";
 const parseMD=(v)=>{const m=String(v).trim().match(/^(\d{1,2})\s*[\/\-.月]\s*(\d{1,2})/);if(!m)return "";const now=new Date();let y=now.getFullYear();const mm=+m[1],dd=+m[2];if(mm<now.getMonth()+1)y++;return `${y}-${String(mm).padStart(2,"0")}-${String(dd).padStart(2,"0")}`};
-const ACT_COLS=["首次","滿百首次","店內 DM","消費優惠","雲端點餐"];
-const actCol=t=>/群發|推播/.test(t)?"推播":/加 LINE|LINE 好友|好友 DM|DM|桌牌/.test(t)?"LINE 好友":/雲端|LINE 訂餐/.test(t)?"雲端點餐":/Google/.test(t)?"Google":"消費優惠";
+const ACT_COLS=["首次","滿百首次","店內 DM","LINE 訂餐","消費優惠","雲端點餐"];
+const actCol=t=>/群發|推播/.test(t)?"推播":/加 LINE|LINE 好友|好友 DM|DM|桌牌/.test(t)?"LINE 好友":/LINE 訂餐/.test(t)?"LINE 訂餐":/雲端/.test(t)?"雲端點餐":/Google/.test(t)?"Google":"消費優惠";
 const actWord=(t,c)=>{t=t.replace(/^(每月)?輪替[：:].*$/,"每月優惠飲料輪替").replace(/^店內放置/,"店內放");
   t=t.replace(/^雲端(訂餐|點餐)[，,]?\s*/,"").replace(/^加 LINE 好友[，,]\s*/,"").replace(/加 LINE 好友/,"加好友").replace(/首次加 LINE 好友/,"首次加好友").replace(/首次加 LINE\s*/,"首次加好友");
   t=t.replace(/(每消費\s*\$?100|滿\s*\$?100)\s*/g,"滿百").replace(/滿百送紅茶\s*\$(\d+)\s*折價券/,"滿百送 $$$1 紅茶").replace(/滿百送\s*\$(\d+)\s*紅茶折價券/,"滿百送 $$$1 紅茶").replace(/滿百送\s*\$(\d+)$/,"滿百送 $$$1");
@@ -1075,25 +1076,25 @@ function storeActs(id,mode){
    .sort((a,b)=>b.m.localeCompare(a.m)).forEach(x=>{const t=x.t.replace(/（.*?）/g,"");if(seen.has(t))return;seen.add(t);let c=actCol(t);
     if(c==="推播"){push=true;return}let w=actWord(t,c);
     if(c==="LINE 好友"){if(/DM/.test(w)){c="店內 DM";w="__OK__"}else if(/^滿百/.test(w)){c="滿百首次";w=/首次/.test(w)?w.replace(/^滿百首次加好友/,""):w.replace(/^滿百/,"")}else{c="首次";w=w.replace(/^首次加好友/,"")}}
-    else if(c==="雲端點餐")w=w.replace(/^滿百/,"");
+    else if(c==="雲端點餐")w=w.replace(/^滿百/,"");else if(c==="LINE 訂餐")w=w.replace(/^LINE 訂餐；/,"");
     if(!cell[c])return;const fs=(x.files||[]).filter(f=>!f.s||f.s.includes(id));
     const ok=`<span class="okb" title="有放">✔</span>`;
     const h=w==="__OK__"?(fs.length?fs.map(f=>`<a href="${DMU(f)}" title="${esc(f.n)}">${ok}</a>`).join(" "):ok):fs.length?`<a class="dml" href="${DMU(fs[0])}" title="看 ${esc(fs[0].n)}">${esc(w).replace(/；/g,"<br>")}</a>`+fs.slice(1).map(f=>`<a class="dmb" href="${DMU(f)}" title="${esc(f.n)}">DM</a>`).join(""):esc(w);
     cell[c].push({h,p:c==="雲端點餐"||/輪替/.test(t)})});
   const LB=`<span class="lineb" title="每月 LINE 推播">LINE</span>`;
   if(mode==="t"){const J=c=>cell[c].map(e=>e.h+(push&&e.p?LB:""));const pre=(l,c)=>J(c).map(h=>`<div><span class="note">${l}</span> ${h}</div>`);
-   const a=[...pre("首次","首次"),...pre("滿百首次","滿百首次"),...J("店內 DM").map(h=>`<div><span class="note">店內 DM</span> ${h}</div>`)];
+   const a=[...pre("首次加入","首次"),...pre("滿百首次加入","滿百首次"),...pre("訂餐","LINE 訂餐"),...J("店內 DM").map(h=>`<div><span class="note">加入 DM</span> ${h}</div>`)];
    const td=x=>`<td>${x.length?x.join(""):`<span class="note">—</span>`}</td>`;
    return td(a)+td(J("消費優惠").map(h=>`<div>${h}</div>`))+td(J("雲端點餐").map(h=>`<div>${h}</div>`))}
-  if(mode==="m"){const L={"首次":"加好友・首次","滿百首次":"加好友・滿百首次","店內 DM":"店內加好友 DM","消費優惠":"消費優惠","雲端點餐":"線上點餐（雲端／LINE 訂餐）"};
+  if(mode==="m"){const L={"首次":"LINE・首次加入","滿百首次":"LINE・滿百首次加入","店內 DM":"LINE・加入 DM","消費優惠":"消費優惠","LINE 訂餐":"LINE・訂餐","雲端點餐":"雲端點餐滿百"};
    const r=ACT_COLS.filter(c=>cell[c].length).map(c=>`<div class="ma"><div class="ml">${L[c]}</div><div>${cell[c].map(e=>e.h+(push&&e.p?LB:"")).join("<br>")}</div></div>`).join("");
    return r||`<div class="note" style="font-size:13px">暫無活動</div>`}
-  return ACT_COLS.map(c=>`<td style="font-size:13px;min-width:${/首次|DM/.test(c)?"60px":/雲端/.test(c)?"96px":"90px"};vertical-align:top${/首次/.test(c)?";white-space:nowrap":""}${c==="店內 DM"?";text-align:center":""}">${cell[c].length?cell[c].map(e=>push&&e.p?`<span style="white-space:nowrap">${e.h}${LB}</span>`:e.h).join("<div style='height:4px'></div>"):`<span class="note">—</span>`}</td>`).join("");
+  return ACT_COLS.map(c=>`<td style="font-size:13px;min-width:${c==="店內 DM"?"40px":/首次/.test(c)?"60px":/雲端/.test(c)?"64px":/訂餐/.test(c)?"84px":"90px"};vertical-align:top${/首次/.test(c)?";white-space:nowrap":""}${c==="店內 DM"?";text-align:center":""}">${cell[c].length?cell[c].map(e=>push&&e.p?`<span style="white-space:nowrap">${e.h}${LB}</span>`:e.h).join("<div style='height:4px'></div>"):`<span class="note">—</span>`}</td>`).join("");
 }
 var gmI=0;try{gmI=+localStorage.getItem("storeops-v1-gm")||0}catch(e){}
 function gmSel(i){gmI=i;try{localStorage.setItem("storeops-v1-gm",i)}catch(e){}render()}
 function gmobHTML(mob){const i=gmI===1?1:0;return `<div class="gmob"><div class="gm-tabs">${["數字","活動・DM"].map((l,j)=>`<button class="${j===i?"on":""}" onclick="gmSel(${j})">${l}</button>`).join("")}</div>
- ${i===0?`<table class="tight gm-num"><thead><tr><th>帳號</th><th class="c">目前</th><th class="c">目標</th><th class="c">還差</th><th class="c">期限</th><th class="c" colspan="2">每天增加<br>實際｜需要</th></tr></thead><tbody>${mob.map(m=>m.row).join("")}</tbody></table>`:`<table class="tight gm-num gm-act"><thead><tr><th>門市</th><th>加 LINE 好友</th><th>消費優惠</th><th>線上點餐</th></tr></thead><tbody>${mob.map(m=>m.actT).join("")}</tbody></table>`}</div>`}
+ ${i===0?`<table class="tight gm-num"><thead><tr><th>帳號</th><th class="c">目前</th><th class="c">目標</th><th class="c">還差</th><th class="c">期限</th><th class="c" colspan="2">每天增加<br>實際｜需要</th></tr></thead><tbody>${mob.map(m=>m.row).join("")}</tbody></table>`:`<table class="tight gm-num gm-act"><thead><tr><th>門市</th><th>LINE</th><th>消費優惠</th><th>雲端點餐滿百</th></tr></thead><tbody>${mob.map(m=>m.actT).join("")}</tbody></table>`}</div>`}
 function lineGoalCard(){
   const G=S.lineGoal||{},D=S.lineD||{},M=S.lineM||{};const day=d=>Math.round(new Date(d+"T00:00:00")/864e5);
   const td=day(new Date().toISOString().slice(0,10));const B="border-top:2px solid #c9dbef;";
@@ -1104,7 +1105,7 @@ function lineGoalCard(){
    const ok=act!=null&&need!=null?act>=need:null;const f=v=>v.toFixed(1).replace("-0.0","0.0");
    const st=ACC_STORES[k]||[];const rs="";
    const nm=id=>{const z=S.stores.find(y=>y.id===id);return z?SHORT(z):id};
-   const head=`<td${rs} class="stick" style="vertical-align:top;line-height:1.35;white-space:nowrap;${B}">${esc(k.replace(/（.*?）/,"").replace("、拾串關東煮","・拾串")).replace(/[-\s・]/,"<br>").replace(/<br>桃園(壽昌|寶山店|中平店)$/,"<br>桃園$1")}</td><td${rs} class="c" style="vertical-align:top;${B}"><b>${cur||"—"}</b></td><td${rs} class="c" style="vertical-align:top;${B}"><input class="num-in" style="width:64px" inputmode="numeric" data-lg="${i}|t" value="${esc(g.t||"")}"></td><td${rs} class="c" style="vertical-align:top;${B}">${g.t?Math.max(0,n(g.t)-cur):"—"}</td><td${rs} class="c" style="vertical-align:top;${B}"><input class="num-in" style="width:64px" placeholder="月/日" data-lg="${i}|due" value="${esc(md(g.due))}"></td><td${rs} class="c" style="vertical-align:top;white-space:nowrap;${B}">${left==null?"—":left+" 天"}</td>
+   const head=`<td${rs} class="stick" style="vertical-align:top;line-height:1.35;white-space:nowrap;${B}">${esc(k.replace(/（.*?）/,"").replace("、拾串關東煮","・拾串")).replace(/[-\s・]/,"<br>").replace(/<br>桃園(壽昌|寶山店|中平店)$/,"<br>桃園$1")}</td><td${rs} class="c" style="vertical-align:top;${B}"><b>${cur||"—"}</b></td><td${rs} class="c" style="vertical-align:top;${B}"><input class="num-in" style="width:54px" inputmode="numeric" data-lg="${i}|t" value="${esc(g.t||"")}"></td><td${rs} class="c" style="vertical-align:top;${B}">${g.t?Math.max(0,n(g.t)-cur):"—"}</td><td${rs} class="c" style="vertical-align:top;${B}"><input class="num-in" style="width:54px" placeholder="月/日" data-lg="${i}|due" value="${esc(md(g.due))}"></td><td${rs} class="c" style="vertical-align:top;white-space:nowrap;${B}">${left==null?"—":left+" 天"}</td>
    <td__RS__ class="c" style="vertical-align:top;border-left:2px solid #c9dbef;${B}">${act==null?"—":f(act)}</td><td__RS__ class="c" style="vertical-align:top;border-right:2px solid #c9dbef;${B}"><span class="pill ${ok==null?"":ok?"p-ok":"p-bad"}">${need==null?"—":f(need)}</span></td>`;
    const noteTd=nr=>`<td colspan="6"${nr>1?` rowspan="${nr}"`:""} style="vertical-align:top;padding-top:0;border-top:0"><textarea class="gnote" rows="1" placeholder="＋ 備註" data-lg="${i}|acts">${esc(g.acts||"")}</textarea></td>`;
    const grp=[];(st.length?st:[null]).forEach(id=>{const h=id?storeActs(id):"";const gg=grp.find(x=>x.h===h);gg?gg.ids.push(id):grp.push({h,ids:[id]})});
@@ -1122,7 +1123,7 @@ function lineGoalCard(){
     const hd=head.replace(/__RS__/g,` rowspan="${1+Math.max(1,grp.length-1)}"`);
     return `<tr>${j===0?hd:j===1?noteTd(grp.length-1):""}${sCell.replace("<td ","<td"+sp)}${acts}</tr>`}).join("")+(grp.length===1?`<tr>${noteTd(1)}</tr>`:"")}).join("");
   return `<div class="card"><div class="brandhead" style="margin:0 0 6px;flex-wrap:wrap"><h3 style="white-space:nowrap">會員目標</h3><span class="note">紅色＝速度不夠；<span class="lineb" style="margin:0">LINE</span>＝每月 LINE 推播；<span class="dml">有底線</span>的活動和 ✔ 點了看 DM。活動從成效追蹤帶入，DM 也是在那邊加</span></div>
-  <div class="scroll gdesk"><table class="tight" style="width:100%"><thead><tr><th rowspan="3" class="stick">帳號</th><th class="c" rowspan="3">目前</th><th class="c" rowspan="3">目標人數</th><th class="c" rowspan="3">還差</th><th class="c" rowspan="3">期限</th><th class="c" rowspan="3">剩餘</th><th class="c" colspan="2" style="border-left:2px solid #c9dbef;border-right:2px solid #c9dbef;border-bottom:1px solid #c9dbef">每天增加人數</th><th class="c" colspan="${ACT_COLS.length+1}" style="border-bottom:1px solid #c9dbef">目前活動（<span class="gbi" style="cursor:default">G</span>＝Google 地圖 QR，灰色＝還沒做）</th></tr><tr><th class="c" rowspan="2" style="border-left:2px solid #c9dbef">實際</th><th class="c" rowspan="2" style="border-right:2px solid #c9dbef">需要</th><th rowspan="2">門市</th><th class="c" colspan="3" style="border-bottom:1px solid #c9dbef">加 LINE 好友</th><th rowspan="2">消費優惠</th><th rowspan="2">線上點餐<br><span style="font-weight:400">雲端滿百／LINE</span></th></tr><tr><th>首次</th><th>滿百首次</th><th class="c">店內 DM</th></tr></thead><tbody>${rows}</tbody></table></div>${gmobHTML(mob)}</div>`;
+  <div class="scroll gdesk"><table class="tight gt" style="width:100%"><thead><tr><th rowspan="3" class="stick">帳號</th><th class="c" rowspan="3">目前</th><th class="c" rowspan="3">目標人數</th><th class="c" rowspan="3">還差</th><th class="c" rowspan="3">期限</th><th class="c" rowspan="3">剩餘</th><th class="c" colspan="2" style="border-left:2px solid #c9dbef;border-right:2px solid #c9dbef;border-bottom:1px solid #c9dbef">每天增加人數</th><th class="c" colspan="${ACT_COLS.length+1}" style="border-bottom:1px solid #c9dbef">目前活動（<span class="gbi" style="cursor:default">G</span>＝Google 地圖 QR，灰色＝還沒做）</th></tr><tr><th class="c" rowspan="2" style="border-left:2px solid #c9dbef">實際</th><th class="c" rowspan="2" style="border-right:2px solid #c9dbef">需要</th><th rowspan="2">門市</th><th class="c" colspan="4" style="border-bottom:1px solid #c9dbef">LINE</th><th rowspan="2">消費優惠</th><th rowspan="2">雲端點餐<br>滿百</th></tr><tr><th>首次加入</th><th style="white-space:normal">滿百<br>首次加入</th><th class="c">加入<br>DM</th><th>訂餐</th></tr></thead><tbody>${rows}</tbody></table></div>${gmobHTML(mob)}</div>`;
 }
 
 function growth(){
