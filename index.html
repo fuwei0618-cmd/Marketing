@@ -253,7 +253,7 @@ form.add{gap:6px}
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <h1>門市行銷中控台 <span class="ver" title="每次更新都會換號碼">v100</span></h1>
+      <h1>門市行銷中控台 <span class="ver" title="每次更新都會換號碼">v101</span></h1>
       <p>7 個品牌・11 家門市｜LINE 會員、Google 商家、活動、物料。</p>
     </div>
     <div class="goal" aria-live="polite">
@@ -718,6 +718,7 @@ if(!S.v1201b){const T=id=>(S.track||[]).find(x=>x.id===id);const A="拾串關東
  S.v1201b=1}
 if(!S.v1201c){const x=(S.track||[]).find(y=>y.id===23);if(x)x.t="LINE 訂餐；高麗菜；滿百 $10；滿200 送1包";S.v1201c=1}
 if(!S.v1201a){const x=(S.track||[]).find(y=>y.id===23);if(x)x.t="LINE 訂餐；高麗菜；滿百 $10；滿200 送1包";S.v1201a=1}
+if(!S.v1201d){const x=(S.track||[]).find(y=>y.id===23);if(x){x.files=(x.files||[]).filter(f=>!/cabbage_(shichuan|shaoshuai)_la/.test(f.u));x.files.unshift({n:"拾串 A4 DM",u:"dm/a4_veg_shichuan_la.png",s:["拾串關東煮-龍安店"]},{n:"哨帥 A4 DM",u:"dm/a4_veg_shaoshuai_la.png",s:["東北少帥麻辣拌-龍安店"]})}S.v1201d=1}
 if(!S.v1014b){const O="韓式炒泡麵-寶山店",N="韓殿炒泡麵-寶山店";
  S.stores.forEach(st=>{if(st.brand==="韓式炒泡麵")st.brand="韓殿炒泡麵";if(st.id===O)st.id=N});
  (S.materials||[]).forEach(m=>{if(m.store===O)m.store=N});(S.campaigns||[]).forEach(c=>{if(c.brand==="韓式炒泡麵")c.brand="韓殿炒泡麵";if(c.exclude)c.exclude=c.exclude.map(x=>x===O?N:x)});
@@ -1076,7 +1077,7 @@ var GMAP={ // Google 地圖：網站欄、QR 相片、貼文（按鈕「瞭解�
  "三顧茅廬滷味-寶山店":{d:"11/28",web:LINE_U.bs3,img:"dm/gbp_qr_sangu_bs.png",post:SGP,line:LINE_U.bs3,todo:"貼文要改成加好友送蔬菜＋LINE 訂餐版"},
  "一口煎餃-龍安店":{d:"",why:"地圖二選一未定"}};
 const gIco=ids=>ids.filter(Boolean).map(id=>{const g=GMAP[id];return g&&g.img?`<a class="gbi" href="${DMU({u:g.img,n:"Google QR"})}" title="Google 地圖 QR（${esc(g.d)} 完成）">G</a>`:`<span class="gbi off" title="Google：${esc(g&&g.why||"還沒做")}">G</span>`}).join("");
-const DMU=f=>/^(dm|assets|img)\/.*\.(png|jpe?g)$/i.test(f.u)?esc(`dm.html?f=${encodeURIComponent(f.u)}&n=${encodeURIComponent(f.n)}&r=10`):esc(f.u);
+const DMU=f=>/^(dm|assets|img)\/.*\.(png|jpe?g)$/i.test(f.u)?esc(`dm.html?f=${encodeURIComponent(f.u)}&n=${encodeURIComponent(f.n)}&r=11`):esc(f.u);
 function storeActs(id,mode){
   const seen=new Set();const cell={};ACT_COLS.forEach(c=>cell[c]=[]);let push=false;
   (S.track||[]).filter(x=>["進行中","可以進行"].includes(x.st)&&!/到店免等待|認領|驗證/.test(x.t)&&!x.sc.includes("all")&&x.sc.includes(id))
@@ -1103,7 +1104,7 @@ var gmI=0;try{gmI=+localStorage.getItem("storeops-v1-gm")||0}catch(e){}
 function gmSel(i){gmI=i;try{localStorage.setItem("storeops-v1-gm",i)}catch(e){}render()}
 function gmobHTML(mob){const i=gmI===1?1:0;return `<div class="gmob"><div class="gm-tabs">${["數字","活動・DM"].map((l,j)=>`<button class="${j===i?"on":""}" onclick="gmSel(${j})">${l}</button>`).join("")}</div>
  ${i===0?`<table class="tight gm-num"><thead><tr><th>帳號</th><th class="c">目前</th><th class="c">目標</th><th class="c">還差</th><th class="c">期限</th><th class="c" colspan="2">每天增加<br>實際｜需要</th></tr></thead><tbody>${mob.map(m=>m.row).join("")}</tbody></table>`:`<table class="tight gm-num gm-act"><thead><tr><th>門市</th><th>LINE</th><th>消費優惠</th><th>雲端點餐滿百</th></tr></thead><tbody>${mob.map(m=>m.actT).join("")}</tbody></table>`}</div>`}
-const DMKIND=[["a4","A4 加好友＋活動","這次要印 01、02、04、05、06",/^dm\/(a4_|la_.*_a4)/],["win","冬季好禮 LINE 訂餐","這次要印 03",/^dm\/cabbage_(?!30_50)/],["pr","三顧高麗菜價格","這次要印 07",/^dm\/cabbage_30_50/],["tea","紅茶 加好友／雲端點餐","",/^dm\/(line_add|tea_)/],["pre","LINE 預約點餐","",/^dm\/preorder_/],["rot","LINE 推播圖","不用印",/^img\//]];
+const DMKIND=[["a4","A4 加好友＋活動","這次要印 01–05",/^dm\/(a4_|la_.*_a4)/],["win","冬季好禮 LINE 訂餐","不用印",/^dm\/cabbage_(?!30_50)/],["pr","三顧高麗菜價格","這次要印 06",/^dm\/cabbage_30_50/],["tea","紅茶 加好友／雲端點餐","",/^dm\/(line_add|tea_)/],["pre","LINE 預約點餐","",/^dm\/preorder_/],["rot","LINE 推播圖","不用印",/^img\//]];
 var DMUSED=new Set();const dmK=f=>(DMKIND.find(x=>x[3].test(f.u))||["tea"])[0];
 function dmLegend(){if(!DMUSED.size)return "";return `<div class="dmleg"><b>DM 顏色</b><span class="note">同一家店、同一個顏色＝印在同一張 DM。檔案在「列印_1201」資料夾</span><div>${DMKIND.filter(x=>DMUSED.has(x[0])).map(x=>`<span><span class="dk dk-${x[0]}">${x[1]}</span>${x[2]?` <span class="note">${x[2]}</span>`:""}</span>`).join("")}</div></div>`}
 function lineGoalCard(){DMUSED=new Set();
