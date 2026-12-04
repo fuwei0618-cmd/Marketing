@@ -253,7 +253,7 @@ form.add{gap:6px}
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <h1>門市行銷中控台 <span class="ver" title="每次更新都會換號碼">v102</span></h1>
+      <h1>門市行銷中控台 <span class="ver" title="每次更新都會換號碼">v103</span></h1>
       <p>7 個品牌・11 家門市｜LINE 會員、Google 商家、活動、物料。</p>
     </div>
     <div class="goal" aria-live="polite">
@@ -706,7 +706,7 @@ if(!S.v1128a){S.track=S.track||[];const T=id=>S.track.find(x=>x.id===id);const A
   [["紅茶大苑-壽昌店","shouchang"],["紅茶大苑-龍安店","tea_la"],["韓式豆腐鍋-壽昌店","doufu"],["韓殿炒泡麵-寶山店","handian"],["拾串關東煮-寶山店","shichuan_bs"],["拾串關東煮-龍安店","shichuan_la"],["三顧茅廬滷味-中平店","sangu_zp"],["三顧茅廬滷味-寶山店","sangu_bs"]].forEach(([id,k])=>{const u="dm/gbp_qr_"+k+".png";if(!t6.files.some(y=>y.u===u))t6.files.push({n:"Google QR",u,s:[id]})});t6.files.forEach(f=>{if(f.u==="dm/gbp_qr_guoding.png")f.s=["紅茶大苑-國鼎店"]})}
  S.v1128a=1}
 if(!S.v1130a){S.track=S.track||[];const T=id=>S.track.find(x=>x.id===id);const ZP="三顧茅廬滷味-中平店",BS="三顧茅廬滷味-寶山店";
- const t22=T(22);if(t22){t22.t="高麗菜 1 包 $30、2 包 $50";t22.files=[{n:"高麗菜價格 DM",u:"dm/cabbage_30_50.png"}]}
+ const t22=T(22);if(t22){t22.t="高麗菜 1 包 $35、2 包 $50";t22.files=[{n:"高麗菜價格 DM",u:"dm/cabbage_30_50.png"}]}
  const t23=T(23);if(t23){[ZP,BS].forEach(id=>{if(!t23.sc.includes(id))t23.sc.push(id)});const FA={n:"中平 A4 DM",u:"dm/a4_veg_sangu_zp.png",s:[ZP]},FB={n:"寶山 A4 DM",u:"dm/a4_veg_sangu_bs.png",s:[BS]};[FA,FB].forEach(f=>{if(!t23.files.some(y=>y.u===f.u))t23.files.push(f)})}
  if(!T(25))S.track.push({id:25,m:"2026-11",sc:[ZP,BS],t:"首次加 LINE 好友送蔬菜 1 包（任選）",st:"進行中",cost:"蔬菜成本 × 兌換數",goal:"LINE 好友數",rev:"",acost:"",res:"",arev:"",next:"",log:"11/30 新增",files:[{n:"中平 A4 DM",u:"dm/a4_veg_sangu_zp.png",s:[ZP]},{n:"寶山 A4 DM",u:"dm/a4_veg_sangu_bs.png",s:[BS]}]});
  S.v1130a=1}
@@ -719,6 +719,7 @@ if(!S.v1201b){const T=id=>(S.track||[]).find(x=>x.id===id);const A="拾串關東
 if(!S.v1201c){const x=(S.track||[]).find(y=>y.id===23);if(x)x.t="LINE 訂餐；高麗菜；滿百 $10；滿200 送1包";S.v1201c=1}
 if(!S.v1201a){const x=(S.track||[]).find(y=>y.id===23);if(x)x.t="LINE 訂餐；高麗菜；滿百 $10；滿200 送1包";S.v1201a=1}
 if(!S.v1201d){const x=(S.track||[]).find(y=>y.id===23);if(x){x.files=(x.files||[]).filter(f=>!/cabbage_(shichuan|shaoshuai)_la/.test(f.u));x.files.unshift({n:"拾串 A4 DM",u:"dm/a4_veg_shichuan_la.png",s:["拾串關東煮-龍安店"]},{n:"哨帥 A4 DM",u:"dm/a4_veg_shaoshuai_la.png",s:["東北少帥麻辣拌-龍安店"]})}S.v1201d=1}
+if(!S.v1204a){(S.track||[]).forEach(x=>{if(x.t&&x.t.includes("1 包 $30、2 包 $50"))x.t=x.t.replace("1 包 $30","1 包 $35")});S.v1204a=1}
 if(!S.v1014b){const O="韓式炒泡麵-寶山店",N="韓殿炒泡麵-寶山店";
  S.stores.forEach(st=>{if(st.brand==="韓式炒泡麵")st.brand="韓殿炒泡麵";if(st.id===O)st.id=N});
  (S.materials||[]).forEach(m=>{if(m.store===O)m.store=N});(S.campaigns||[]).forEach(c=>{if(c.brand==="韓式炒泡麵")c.brand="韓殿炒泡麵";if(c.exclude)c.exclude=c.exclude.map(x=>x===O?N:x)});
@@ -1062,7 +1063,7 @@ const actWord=(t,c)=>{t=t.replace(/^(每月)?輪替[：:].*$/,"每月優惠飲�
 const LINE_U={tg:"https://lin.ee/p25p2i0",la:"https://lin.ee/PQPGOHf",zp:"https://lin.ee/ZTeaIaC",bs3:"https://lin.ee/WjWDW0s",bs:"https://lin.ee/ply5QWc",df:"https://lin.ee/w57TDaE"};
 const CABP="\n\n冬季好禮（LINE 訂餐）\nLINE 訂餐滿 $100 高麗菜 1 包 $10\n或\nLINE 訂餐滿 $200 送高麗菜 1 包";
 const TEAP="加入紅茶大苑 LINE 好友🎉\n首次加入送紅茶鮮奶（L）一杯！\n每月新品、優惠活動第一時間通知你\n雲端點餐滿 $100 送 $30，免排隊直接取餐";
-const SGP="加入三顧茅廬 LINE 好友🎉\n首次加入就送蔬菜 1 包（任選）！\n傳 LINE 訊息就能先點餐，到店免等待\n\n冬季加購\n高麗菜 1 包 $30、2 包 $50"+CABP;
+const SGP="加入三顧茅廬 LINE 好友🎉\n首次加入就送蔬菜 1 包（任選）！\n傳 LINE 訊息就能先點餐，到店免等待\n\n冬季加購\n高麗菜 1 包 $35、2 包 $50"+CABP;
 const CABF=(n,x)=>`加入${n} LINE 好友🎉\n首次加入就送蔬菜 1 包（任選）！\n${x||"最新優惠、活動第一時間通知你"}`+CABP;
 var GMAP={ // Google 地圖：網站欄、QR 相片、貼文（按鈕「瞭解詳情」連到 line）
  "紅茶大苑-國鼎店":{d:"11/21",web:"order",img:"dm/gbp_qr_guoding.png",post:TEAP,line:LINE_U.tg},
@@ -1077,7 +1078,7 @@ var GMAP={ // Google 地圖：網站欄、QR 相片、貼文（按鈕「瞭解�
  "三顧茅廬滷味-寶山店":{d:"11/28",web:LINE_U.bs3,img:"dm/gbp_qr_sangu_bs.png",post:SGP,line:LINE_U.bs3,todo:"貼文要改成加好友送蔬菜＋LINE 訂餐版"},
  "一口煎餃-龍安店":{d:"",why:"地圖二選一未定"}};
 const gIco=ids=>ids.filter(Boolean).map(id=>{const g=GMAP[id];return g&&g.img?`<a class="gbi" href="${DMU({u:g.img,n:"Google QR"})}" title="Google 地圖 QR（${esc(g.d)} 完成）">G</a>`:`<span class="gbi off" title="Google：${esc(g&&g.why||"還沒做")}">G</span>`}).join("");
-const DMU=f=>/^(dm|assets|img)\/.*\.(png|jpe?g)$/i.test(f.u)?esc(`dm.html?f=${encodeURIComponent(f.u)}&n=${encodeURIComponent(f.n)}&r=11`):esc(f.u);
+const DMU=f=>/^(dm|assets|img)\/.*\.(png|jpe?g)$/i.test(f.u)?esc(`dm.html?f=${encodeURIComponent(f.u)}&n=${encodeURIComponent(f.n)}&r=12`):esc(f.u);
 function storeActs(id,mode){
   const seen=new Set();const cell={};ACT_COLS.forEach(c=>cell[c]=[]);let push=false;
   (S.track||[]).filter(x=>["進行中","可以進行"].includes(x.st)&&!/到店免等待|認領|驗證/.test(x.t)&&!x.sc.includes("all")&&x.sc.includes(id))
@@ -1288,7 +1289,7 @@ const ASSETS=[
  {b:"拾串關東煮",items:[["龍安招牌照片（有反光）","assets/shichuan_sign_photo.png"],["高麗菜 DM（龍安店）","dm/cabbage_shichuan_la.png"],["A4 營業時間","dm/a4_hours.png"],["A4 加好友送蔬菜（龍安）","dm/a4_veg_shichuan_la.png"],["A4 加好友送蔬菜（寶山，拾串・韓殿共用）","dm/a4_veg_baoshan.png"],["舊版 A4：滿百送 $25 火鍋料","dm/la_shichuan_a4_v4.png"]],need:"Logo 原檔"},
  {b:"東北少帥麻辣拌",items:[["高麗菜 DM（龍安店）","dm/cabbage_shaoshuai_la.png"],["A4 加好友送蔬菜","dm/a4_veg_shaoshuai_la.png"],["Google QR（等驗證）","dm/gbp_qr_shaoshuai.png"],["舊版 A4：滿百送肉片","dm/la_shaoshuai_a4_v4.png"]],need:"Logo 原檔、招牌照片"},
  {b:"一口煎餃",items:[],need:"Logo、開幕招牌、兩種格式廣告牌"},
- {b:"三顧茅廬滷味",items:[["Logo 參考（小圖，要原檔）","assets/sangu_logo_ref_small.png"],["LINE 加好友 QR（中平店）","assets/line_qr_sangu_zhongping.png"],["到店免等待 DM（中平店）","dm/preorder_sangu_zhongping.png"],["LINE 加好友 QR（寶山店）","assets/line_qr_sangu_baoshan.png"],["到店免等待 DM（寶山店）","dm/preorder_sangu_baoshan.png"],["高麗菜價格 DM（1 包 $30、2 包 $50）","dm/cabbage_30_50.png"],["A4 加好友送蔬菜（中平）","dm/a4_veg_sangu_zp.png"],["A4 加好友送蔬菜（寶山）","dm/a4_veg_sangu_bs.png"],["舊版：高麗菜 2 包 $50","dm/cabbage_sangu_zp.png"]],need:"Logo、招牌照片"},
+ {b:"三顧茅廬滷味",items:[["Logo 參考（小圖，要原檔）","assets/sangu_logo_ref_small.png"],["LINE 加好友 QR（中平店）","assets/line_qr_sangu_zhongping.png"],["到店免等待 DM（中平店）","dm/preorder_sangu_zhongping.png"],["LINE 加好友 QR（寶山店）","assets/line_qr_sangu_baoshan.png"],["到店免等待 DM（寶山店）","dm/preorder_sangu_baoshan.png"],["高麗菜價格 DM（1 包 $35、2 包 $50）","dm/cabbage_30_50.png"],["A4 加好友送蔬菜（中平）","dm/a4_veg_sangu_zp.png"],["A4 加好友送蔬菜（寶山）","dm/a4_veg_sangu_bs.png"],["舊版：高麗菜 2 包 $50","dm/cabbage_sangu_zp.png"]],need:"Logo、招牌照片"},
  {b:"李氏韓式豆腐鍋",items:[["LINE 加好友 QR","assets/line_qr_doufu.png"],["A4 活動 DM（加好友＋雲端點餐）","dm/a4_doufu.png"]],need:"Logo、招牌照片"},
  {b:"韓殿炒泡麵",items:[["A4 加好友送蔬菜（拾串・韓殿共用）","dm/a4_veg_baoshan.png"]],need:"Logo、招牌照片"}];
 function assetsView(){
