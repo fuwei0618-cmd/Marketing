@@ -253,7 +253,7 @@ form.add{gap:6px}
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <h1>門市行銷中控台 <span class="ver" title="每次更新都會換號碼">v103</span></h1>
+      <h1>門市行銷中控台 <span class="ver" title="每次更新都會換號碼">v104</span></h1>
       <p>7 個品牌・11 家門市｜LINE 會員、Google 商家、活動、物料。</p>
     </div>
     <div class="goal" aria-live="polite">
@@ -984,6 +984,7 @@ function campAll(){
   </tbody></table></div>
   <p class="note">新增活動在「本月」分頁最下面；選品牌會自動套到該品牌每家店，不參加的店點掉就好。</p>`;
 }
+const AR_ITEMS=["紅茶壽昌國鼎｜「優惠」","龍安美食｜「優惠活動」","龍安美食｜「紅茶大苑」"];
 function campaign(){
   const form=`<form class="add" data-form="campaigns"><input id="c-title" name="title" placeholder="活動名稱（例：滿百送折價券）" required><select id="c-brand" name="brand" required>${brandOpts}</select><input id="c-start" name="start" type="date" required aria-label="開始"><input id="c-end" name="end" type="date" required aria-label="結束"><input id="c-push" name="push" type="date" required aria-label="推播日"><button class="btn" type="submit">新增</button></form>
    <p class="note" style="margin-top:6px">活動建在品牌底下，自動套用該品牌所有門市。某家店不參加就點掉它，有微調寫在備註。</p>`;
@@ -996,6 +997,10 @@ function campaign(){
     <div><p class="note" style="margin:0 0 4px">① 每月 1 號：<a class="lnk" href="${LINKS.dudoo}" target="_blank" rel="noopener">肚肚後台 ↗</a> 改成「${cur[0]} $${cur[1]}」（${+mk.slice(5)} 月）</p><ul class="todo">${RT_STORES.map(id=>`<li class="${M.order[id]?"done":""}"><input type="checkbox" id="mo-${esc(id)}" data-mo="${esc(id)}" ${M.order[id]?"checked":""}><span class="tx">${esc(lab(id))}</span></li>`).join("")}</ul></div>
     <div><p class="note" style="margin:0 0 4px">② 每月最後一天：LINE 群發 ${+nk.slice(5)} 月活動「${nx[0]} $${nx[1]}」</p><ul class="todo">${MONTH_PUSH.map(([a,l])=>`<li class="${NM.push[a]?"done":""}"><input type="checkbox" id="mp-${esc(l)}" data-mp="${esc(a)}" ${NM.push[a]?"checked":""}><span class="tx">${esc(l)}<span class="note">｜${esc(a)}</span></span></li>`).join("")}</ul></div>
    </div>
+   <div style="margin-top:10px;padding:10px 12px;border:2px solid #16416c;border-radius:10px;background:#f4f8fc"><p style="margin:0 0 4px;font-weight:700">③ 每月 1 號 11:00 前：LINE 自動回應換成「${cur[0]} $${cur[1]}」</p>
+   <p class="note" style="margin:0 0 6px">每一則都一樣：刪舊圖 → 上傳下方「${esc(cur[0])}」那張圖 → 文字第一行改成下面這行 → 有設「指定日期」的改到本月 → 套用變更</p>
+   <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 6px"><code style="background:#fff;padding:4px 8px;border-radius:6px;border:1px solid var(--line)">🎉 ${+mk.slice(5)} 月${esc(cur[0])}｜特價 $${cur[1]}</code><button class="btn ghost" data-copy="🎉 ${+mk.slice(5)} 月${esc(cur[0])}｜特價 $${cur[1]}">複製</button><a class="lnk" href="https://manager.line.biz/" target="_blank" rel="noopener">LINE 後台 ↗</a></div>
+   <ul class="todo">${AR_ITEMS.map((t,i)=>`<li class="${(M.ar||{})[i]?"done":""}"><input type="checkbox" id="ar-${i}" data-ar="${i}" ${(M.ar||{})[i]?"checked":""}><span class="tx">${esc(t)}</span></li>`).join("")}</ul></div>
    <h3 style="margin-top:8px">每月素材｜圖＋LINE 文案<span class="note" style="font-weight:400">・點圖開大圖可存檔，1–6 月、7–12 月各輪一次</span></h3>
    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:6px 0 12px">${RT_ROT.map(([n,p],i)=>{const k=rtSlot(i,mk),isC=cur[0]===n,isN=nx[0]===n;return `<div style="border:${isN||isC?"2px solid #16416c":"1px solid var(--line)"};border-radius:10px;padding:6px;text-align:center"><a href="img/rot${i+1}.jpg" target="_blank" rel="noopener"><img src="img/rot${i+1}.jpg" alt="${esc(n)}" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px"></a><div style="font-size:.85rem;margin:4px 0"><b>${esc(n)} $${p}</b><br><span class="note">${1+i} 月・${7+i} 月${isC?"・本月":isN?"・下月":""}</span></div><div style="display:flex;gap:4px;justify-content:center;flex-wrap:wrap">${[1+i,7+i].map(m=>{const kk=mk.slice(0,4)+"-"+String(m).padStart(2,"0");return `<button class="btn ghost" style="padding:4px 8px" data-copy="${esc(rtCopy(i,kk))}">複製 ${m} 月</button>`}).join("")}</div></div>`}).join("")}</div>
    <h3 style="margin-top:8px">群發文案（${+nk.slice(5)} 月）<span class="note" style="font-weight:400">・依 LINE 帳號分開，附該區店名和訂餐連結</span></h3>
@@ -1321,6 +1326,7 @@ function bind(){
   const ax=document.querySelector("[data-agx]");if(ax)ax.onchange=()=>{S.meeting._extra=ax.value;save()};
   const ar=$("#agReset");if(ar)ar.onclick=()=>{$("#agConfirm").innerHTML=`確定清空？ <button class="btn ghost" id="agYes">確定</button>`;$("#agYes").onclick=()=>{S.meeting={};save();render()}};
   document.querySelectorAll("[data-mo]").forEach(c=>c.onchange=()=>{monthState(ym()).order[c.dataset.mo]=c.checked;save();render()});
+  document.querySelectorAll("[data-ar]").forEach(c=>c.onchange=()=>{const m=monthState(ym());m.ar=m.ar||{};m.ar[c.dataset.ar]=c.checked;save();render()});
   document.querySelectorAll("[data-mp]").forEach(c=>c.onchange=()=>{monthState(nextYm()).push[c.dataset.mp]=c.checked;save();render()});
   document.querySelectorAll("[data-msgacc]").forEach(t=>t.onchange=()=>{const m=monthState(nextYm());m.msgs=m.msgs||{};m.msgs[t.dataset.msgacc]=t.value;save()});
   document.querySelectorAll("[data-copymsg]").forEach(b=>b.onclick=()=>{const i=b.dataset.copymsg,t=$("#rt-msg-"+i);navigator.clipboard.writeText(t.value).then(()=>{$("#copyOk-"+i).textContent="已複製"},()=>{t.select();$("#copyOk-"+i).textContent="已選取，請長按複製"})});
