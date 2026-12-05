@@ -268,7 +268,7 @@ form.add{gap:6px}
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <h1>門市行銷中控台 <span class="ver" title="每次更新都會換號碼">v107</span></h1>
+      <h1>門市行銷中控台 <span class="ver" title="每次更新都會換號碼">v108</span></h1>
       <p>7 個品牌・11 家門市｜LINE 會員、Google 商家、活動、物料。</p>
     </div>
     <div class="goal" aria-live="polite">
@@ -756,6 +756,14 @@ if(!S.v1205b){const P=S.proj||[],up=P.filter(c=>c.st==="待做"&&/^上傳/.test(
  if(up.length>1){const sc=[...new Set(up.flatMap(c=>c.sc||[]))],items=up.map(c=>c.t.replace(/（傳給 ?Claude ?→ ?放進 App 素材庫）/,"").replace(/（傳給.*?）/,"").trim()+"："+(c.sc||[]).map(id=>{const x=(S.stores||[]).find(y=>y.id===id);return x?x.brand.replace("滷味","").replace("麻辣拌","").replace("關東煮","")+x.branch.replace("店",""):id}).join("、"));
   S.proj=P.filter(c=>!up.includes(c));S.proj.push({id:"pup",t:"上傳各店 Logo、招牌照片（傳給 Claude）",cat:"素材",sc,st:"待做",note:items.join("｜"),next:"有空拍完一次傳",log:[["2026-12-05","待做"]]})}
  S.v1205b=1}
+if(!S.v1205c){(S.proj||[]).forEach(c=>{const D="2026-12-05",end=n=>{c.st="結束";c.end=D;c.log=c.log||[];c.log.push([D,"結束"]);if(n)c.result=n};
+  if(c.t.startsWith("重印 DM 06"))end("不用重印，老闆說店裡手寫改就好");
+  else if(c.cat==="Google"&&c.st==="待做")end("完成");
+  else if(c.t.startsWith("韓殿 Google 撤掉雲端點餐"))c.next="Google 換上只有 LINE 的 QR 相片（門市 → 店家資料，最下面 Google 表，韓殿那列）";
+  else if(c.t.startsWith("1 月多多綠")){c.t="準備 1 月紅茶活動（多多綠）";c.next="活動圖做好了；25 號起確認 LINE 預約群發"}
+  else if(c.t.startsWith("紅茶 12 月基茶月")){c.t="紅茶 12 月活動進行中（基茶月）";c.next="月底結束"}
+  else if(c.t.startsWith("加好友送蔬菜")){c.t="加好友送蔬菜（進行中）"}});
+ S.v1205c=1}
 if(!S.v1204a){(S.track||[]).forEach(x=>{if(x.t&&x.t.includes("1 包 $30、2 包 $50"))x.t=x.t.replace("1 包 $30","1 包 $35")});S.v1204a=1}
 if(!S.v1014b){const O="韓式炒泡麵-寶山店",N="韓殿炒泡麵-寶山店";
  S.stores.forEach(st=>{if(st.brand==="韓式炒泡麵")st.brand="韓殿炒泡麵";if(st.id===O)st.id=N});
@@ -854,9 +862,10 @@ function home(){
   S.materials.filter(m=>m.status!=="已張貼").forEach(m=>{const d=daysTo(m.due);if(d<=5)items.push({tag:"物料",cls:d<0?"p-bad":"p-warn",text:`${esc(m.item)}：${d<0?"已逾期 "+(-d)+" 天":"交期 "+fmtD(m.due)}`})});
   S.service.filter(x=>x.status!=="已結案").forEach(x=>items.push({tag:"客服",cls:"p-bad",text:`${esc(storeLabel(x.store))}：${esc(x.msg)}（${esc(x.status)}）`}));
   {const k=ym(),m=monthState(k),day=new Date().getDate(),nk=nextYm(),nm=monthState(nk),ld=lastDay(k);
+   {const arl=AR_ITEMS.filter((x,i)=>!(m.ar||{})[i]).length;if(arl&&day<=5)items.unshift({tag:"每月",cls:day>1?"p-bad":"p-warn",text:`1 號：LINE 自動回應換成 ${+k.slice(5)} 月活動圖，還有 <b>${arl}</b> 則（專案 → 活動 ③）`})}
    const oleft=RT_STORES.filter(id=>!m.order[id]).length, pleft=MONTH_PUSH.filter(([a])=>!nm.push[a]).length;
    if(oleft&&day<=10)items.unshift({tag:"每月",cls:day>3?"p-bad":"p-warn",text:`肚肚後台改成 ${+k.slice(5)} 月活動「${rotFor(k)[0]} $${rotFor(k)[1]}」：還有 <b>${oleft}</b> 家`});
-   if(pleft&&day>=ld-2)items.unshift({tag:"每月",cls:day===ld?"p-bad":"p-warn",text:`${day===ld?"今天":ld+" 號"}群發 LINE：${+nk.slice(5)} 月活動「${rotFor(nk)[0]} $${rotFor(nk)[1]}」，還有 <b>${pleft}</b> 個帳號（文案在 專案 → 活動）`});}
+   if(pleft&&day>=25)items.unshift({tag:"每月",cls:day>=ld-1?"p-bad":"p-warn",text:`25 號起：檢查 LINE 預約群發有沒有排好（${ld} 號發）：${+nk.slice(5)} 月活動「${rotFor(nk)[0]} $${rotFor(nk)[1]}」，還有 <b>${pleft}</b> 個帳號（文案在 專案 → 活動）`});}
   {const day=new Date().getDate(),k=ym(),pk=(()=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-1);return ym(d)})();
    const lineMiss=LINE_ACCS.filter(a=>!(((S.lineM||{})[a]||{})[k])).length;
    if(day<=7&&lineMiss)items.unshift({tag:"每月",cls:day>3?"p-bad":"p-warn",text:`記 ${+k.slice(5)} 月 LINE 好友數：還有 <b>${lineMiss}</b> 個帳號沒填（成長頁；manager.line.biz 帳號列表看得到）`});
@@ -1123,7 +1132,7 @@ var GMAP={ // Google 地圖：網站欄、QR 相片、貼文（按鈕「瞭解�
  "紅茶大苑-壽昌店":{d:"11/28",web:"order",img:"dm/gbp_qr_shouchang.png",post:TEAP,line:LINE_U.tg},
  "紅茶大苑-龍安店":{d:"11/28",web:"order",img:"dm/gbp_qr_tea_la.png",post:TEAP,line:LINE_U.la},
  "韓式豆腐鍋-壽昌店":{d:"11/28",web:"order",img:"dm/gbp_qr_doufu.png",post:"加入李氏韓式豆腐鍋 LINE 好友🎉\n加好友後每消費 $100，送 $20 紅茶大苑折價券！\n雲端點餐每消費 $100，送 $10 紅茶大苑折價券，免排隊直接取餐\n折價券壽昌、國鼎、龍安紅茶大苑皆可使用",line:LINE_U.df},
- "韓殿炒泡麵-寶山店":{d:"11/28",web:LINE_U.bs,img:"dm/gbp_qr_handian.png",todo:"12/03 不做雲端點餐：網站欄改成 LINE 加好友網址、刪掉雲端點餐貼文、QR 相片換成只有 LINE 的",post:CABF("韓殿"),line:LINE_U.bs},
+ "韓殿炒泡麵-寶山店":{d:"11/28",web:LINE_U.bs,img:"dm/gbp_qr_handian_line.png",todo:"12/03 不做雲端點餐：QR 相片換成這張（只有 LINE），點圖開大圖存檔",post:CABF("韓殿"),line:LINE_U.bs},
  "拾串關東煮-寶山店":{d:"11/28",web:LINE_U.bs,img:"dm/gbp_qr_shichuan_bs.png",post:CABF("拾串"),line:LINE_U.bs,todo:"貼文要改成加好友送蔬菜＋LINE 訂餐版"},
  "拾串關東煮-龍安店":{d:"11/28",web:LINE_U.la,img:"dm/gbp_qr_shichuan_la.png",post:CABF("拾串"),line:LINE_U.la,todo:"貼文要改成加好友送蔬菜＋LINE 訂餐版"},
  "東北少帥麻辣拌-龍安店":{d:"",why:"等明信片驗證",web:LINE_U.la,img:"",img2:"dm/gbp_qr_shaoshuai.png",post:CABF("哨帥"),line:LINE_U.la},
