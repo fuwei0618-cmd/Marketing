@@ -17,6 +17,21 @@
 .dk-a4{background:#d7f0de;box-shadow:inset 3px 0 #2e9d5b}.dk-win{background:#fde2c8;box-shadow:inset 3px 0 #e07a1f}.dk-pr{background:#fbefb0;box-shadow:inset 3px 0 #c9a100}.dk-tea{background:#dbe9fb;box-shadow:inset 3px 0 #3a78c9}.dk-pre{background:#eadff8;box-shadow:inset 3px 0 #8250c4}.dk-rot{background:#e8e8e8;box-shadow:inset 3px 0 #999}
 .okb.dk-pre{background:#8250c4;box-shadow:none}.okb.dk-a4{background:#2e9d5b;box-shadow:none}
 .dmleg{margin-top:10px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.dmleg>div{display:flex;flex-wrap:wrap;gap:4px 14px;width:100%}.dmleg a{text-decoration:none;color:inherit;white-space:nowrap}.dmleg .dk{margin:0;padding:2px 6px 2px 8px}@media(max-width:700px){.dmleg>div>span{width:100%}}
+.pj-cols{display:grid;grid-template-columns:repeat(5,minmax(220px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px;margin:10px 0}
+.pj-col{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;min-width:0}
+.pj-col h3{font-size:.92rem;margin:2px 4px 8px;display:flex;justify-content:space-between}
+.pj-c{background:var(--surface);border:1px solid var(--line);border-radius:9px;margin-bottom:8px;font-size:.84rem;line-height:1.45}
+.pj-c.open{border-color:var(--tea);box-shadow:0 0 0 1px var(--tea)}
+.pj-h{padding:8px 10px;cursor:pointer}.pj-h b{display:block;margin-bottom:3px}
+.pj-n{font-size:.78rem;color:var(--accent);margin-top:3px}.pj-d{font-size:.72rem;color:var(--muted);margin-top:3px}
+.pj-ed{border-top:1px dashed var(--line);padding:8px 10px;display:grid;gap:6px}
+.pj-mv{display:flex;flex-wrap:wrap;gap:4px}.pj-mv .btn{padding:3px 9px;font-size:.78rem}
+.pj-f{display:grid;gap:2px;font-size:.74rem;color:var(--muted)}.pj-f input{font:inherit;font-size:.84rem;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:4px 6px;width:100%}
+.pj-rv{display:grid;gap:6px;background:var(--warn-soft);border-radius:8px;padding:6px 8px}
+.pj-log{font-size:.72rem;color:var(--muted)}
+.pj-endl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:8px}
+.pj-LINE{background:var(--ok-soft);color:var(--ok)}.pj-Google{background:var(--tea-soft);color:var(--tea)}.pj-DM,.pj-素材{background:var(--accent-soft);color:var(--accent)}.pj-菜單{background:var(--warn-soft);color:var(--warn)}.pj-活動{background:var(--bad-soft);color:var(--bad)}
+.pj-cols.one{grid-template-columns:1fr}.pj-mseg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.pj-mseg button{font:inherit;font-size:.82rem;padding:6px 4px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}.pj-mseg button[aria-pressed="true"]{background:var(--tea);color:var(--surface);border-color:var(--tea);font-weight:700}
 </style>
 </head>
 <body>
@@ -253,7 +268,7 @@ form.add{gap:6px}
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <h1>門市行銷中控台 <span class="ver" title="每次更新都會換號碼">v105</span></h1>
+      <h1>門市行銷中控台 <span class="ver" title="每次更新都會換號碼">v106</span></h1>
       <p>7 個品牌・11 家門市｜LINE 會員、Google 商家、活動、物料。</p>
     </div>
     <div class="goal" aria-live="polite">
@@ -422,7 +437,7 @@ function rtMsg(k,acc){const [n,p]=rotFor(k),mo=+k.slice(5);
  return `📣 今天是本月活動最後一天！\n\n${mo}/1–${mo}/${lastDay(k)} 新活動\n🍹 ${n} $${p}\n\n雲端訂餐滿 $100 送 $30 折價券 🎉\n全系列飲料買五送一 🥤\n（贈送 6 杯中最低價品項，不含優惠活動飲料）\n\n＊各項優惠不可合併使用\n\n👉 點我訂餐\n${links}`}
 const linkBar=`<div class="linkbar"><a class="lbtn" href="${LINKS.dudoo}" target="_blank" rel="noopener">肚肚後台（點餐）↗</a><a class="lbtn" href="${LINKS.gbp}" target="_blank" rel="noopener">Google 商家 全部門市 ↗</a><a class="lbtn" href="${LINKS.line}" target="_blank" rel="noopener">LINE 官方帳號後台 ↗</a></div>`;
 const LEADER="曹大哥（店長）";
-const TABS=[["home","今日"],["stores","門市"],["info","店家資料"],["campaign","活動"],["material","物料"],["growth","成長"],["more","更多"]];
+const TABS=[["home","今日"],["proj","專案"],["stores","門市"],["info","店家資料"],["material","物料"],["growth","成長"],["more","更多"]];
 const LINE_ACCS=["紅茶大苑-壽昌、國鼎店","龍安美食（拾串、少帥、紅茶大苑、哨帥）","韓殿炒泡麵、拾串關東煮（寶山店）","李氏韓式豆腐鍋-桃園壽昌","三顧茅廬 桃園寶山店","三顧茅廬-桃園中平店"];
 const MENUS={"一口煎餃":{note:"菜單牌：作法、材質、尺寸待確認",rows:[["豬肉","$60 / 12 顆","$80 / 16 顆"],["牛肉","$90 / 10 顆","$120 / 14 顆"],["蝦仁","$90 / 10 顆","$120 / 14 顆"]]}};
 const WEEK_PLAN=[ // 0=Sun
@@ -719,6 +734,24 @@ if(!S.v1201b){const T=id=>(S.track||[]).find(x=>x.id===id);const A="拾串關東
 if(!S.v1201c){const x=(S.track||[]).find(y=>y.id===23);if(x)x.t="LINE 訂餐；高麗菜；滿百 $10；滿200 送1包";S.v1201c=1}
 if(!S.v1201a){const x=(S.track||[]).find(y=>y.id===23);if(x)x.t="LINE 訂餐；高麗菜；滿百 $10；滿200 送1包";S.v1201a=1}
 if(!S.v1201d){const x=(S.track||[]).find(y=>y.id===23);if(x){x.files=(x.files||[]).filter(f=>!/cabbage_(shichuan|shaoshuai)_la/.test(f.u));x.files.unshift({n:"拾串 A4 DM",u:"dm/a4_veg_shichuan_la.png",s:["拾串關東煮-龍安店"]},{n:"哨帥 A4 DM",u:"dm/a4_veg_shaoshuai_la.png",s:["東北少帥麻辣拌-龍安店"]})}S.v1201d=1}
+if(!S.v1205a){const D="2026-12-05",mk=(t,cat,sc,st,x)=>({id:"p"+Math.random().toString(36).slice(2,9),t,cat,sc,st,log:[[D,st]],...(x||{})});
+ const SG=["三顧茅廬滷味-中平店","三顧茅廬滷味-寶山店"],RT=["紅茶大苑-國鼎店","紅茶大苑-壽昌店","紅茶大苑-龍安店"];
+ const P=[mk("要不要用 LINE 優惠券","LINE",["紅茶大苑-龍安店","拾串關東煮-龍安店","東北少帥麻辣拌-龍安店",...SG],"等老闆",{next:"老闆決定"}),
+  mk("建受眾：加好友 7 天還沒領蔬菜","LINE",["all"],"待做"),
+  mk("重印 DM 06 高麗菜 $35","DM",SG,"製作中",{next:"送印，中平、寶山各 1 張"}),
+  mk("韓殿 Google 撤掉雲端點餐","Google",["韓殿炒泡麵-寶山店"],"製作中",{next:"網站欄改 lin.ee/ply5QWc、刪雲端點餐貼文、刪 QR 相片"}),
+  mk("三顧 LINE 菜單換成沒有沙茶的版本","菜單",SG,"製作中",{next:"跟老闆要電子檔，或重拍"}),
+  mk("補拾串、哨帥菜單圖","菜單",["拾串關東煮-龍安店","拾串關東煮-寶山店","東北少帥麻辣拌-龍安店"],"製作中"),
+  mk("確認營業時間：拾串龍安、三顧中平","Google",["拾串關東煮-龍安店","三顧茅廬滷味-中平店"],"製作中",{next:"問店長"}),
+  mk("通知店員 LINE 兌換方式","LINE",["all"],"製作中"),
+  mk("1 月多多綠 活動圖＋群發","活動",RT,"製作中",{next:"12/25 確認預約群發"}),
+  mk("6 個 LINE 帳號極簡版（歡迎訊息、選單、自動回應）","LINE",["all"],"上線",{log:[["2026-12-04","上線"]]}),
+  mk("紅茶 12 月基茶月","活動",RT,"上線",{log:[["2026-12-01","上線"]]}),
+  mk("加好友送蔬菜","活動",["all"],"看成效",{next:"每月 5 日填兌換數"})];
+ const tc={Google:"Google",LINE:"LINE",行銷:"活動",素材:"素材"},g={};
+ (S.stores||[]).forEach(st=>(st.todos||[]).forEach(t=>{if(t.done||t.mv)return;const k=t.text;g[k]=g[k]||mk(t.text,tc[t.cat]||"活動",[],"待做");g[k].sc.push(st.id);t.mv=1}));
+ const n=(S.stores||[]).length;Object.values(g).forEach(c=>{if(n&&c.sc.length===n)c.sc=["all"];P.push(c)});
+ S.proj=P;S.v1205a=1}
 if(!S.v1204a){(S.track||[]).forEach(x=>{if(x.t&&x.t.includes("1 包 $30、2 包 $50"))x.t=x.t.replace("1 包 $30","1 包 $35")});S.v1204a=1}
 if(!S.v1014b){const O="韓式炒泡麵-寶山店",N="韓殿炒泡麵-寶山店";
  S.stores.forEach(st=>{if(st.brand==="韓式炒泡麵")st.brand="韓殿炒泡麵";if(st.id===O)st.id=N});
@@ -763,7 +796,7 @@ if(!S.v1017){const f=id=>S.stores.find(x=>x.id===id);
  S.v1017=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 S.stores.forEach(s=>{if(!s.st){s.st={};Object.entries(s.checks||{}).forEach(([k,v])=>{if(v&&OLD[k])s.st[OLD[k]]=2})}if(!s.todos)s.todos=[];if(s.ask==null)s.ask=""});
 let moreView="meeting";try{moreView=localStorage.getItem(KEY+"-mv")||"meeting"}catch(e){}
-let storeView="handover";try{storeView=localStorage.getItem(KEY+"-sv")||"handover"}catch(e){}
+let storeView="handover";try{storeView=localStorage.getItem(KEY+"-sv")||"handover"}catch(e){}if(storeView==="todo")storeView="handover";
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}renderGoal()}
 const $=s=>document.querySelector(s);
 const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -775,6 +808,9 @@ const storeLabel=id=>id.replace("-"," ");
 const n=v=>Number(String(v).replace(/,/g,""))||0;
 
 let tab="home";try{tab=localStorage.getItem(KEY+"-tab")||"home"}catch(e){}
+let projV="board";try{projV=localStorage.getItem(KEY+"-pv")||"board"}catch(e){}
+if(tab==="campaign"){tab="proj";projV="camp"}
+if(["decide","meeting","plan","track"].includes(moreView))moreView="assets";
 function renderTabs(){
   $("#tabs").innerHTML=TABS.map(([k,l])=>`<button role="tab" id="tab-${k}" aria-selected="${k===tab}" data-t="${k}">${l}</button>`).join("");
   $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;GOALONLY=false;try{localStorage.setItem(KEY+"-tab",tab)}catch(e){}renderTabs();render()});
@@ -821,7 +857,7 @@ function home(){
   const ask=cnt(0), todo=cnt(1), open=S.stores.reduce((a,s)=>a+s.todos.filter(t=>!t.done).length,0);
   if(ask)items.push({tag:"門市",cls:"p-warn",text:`還有 <b>${ask}</b> 項要跟哥哥確認`});
   if(todo)items.push({tag:"門市",cls:"p-bad",text:`基礎建置 <b>${todo}</b> 項待處理`});
-  if(open)items.push({tag:"門市",cls:"p-tea",text:`各店日常待辦 <b>${open}</b> 項`});
+  {const P=(S.proj||[]).filter(c=>c.st!=="結束"),w=P.filter(c=>c.st==="等老闆").length,m=P.filter(c=>c.st==="製作中").length,r=P.filter(c=>c.st==="看成效"&&!c.result).length;if(m||w)items.push({tag:"專案",cls:"p-tea",text:`製作中 <b>${m}</b> 件・等老闆 <b>${w}</b> 件（專案頁）`});if(r&&new Date().getDate()>=5&&new Date().getDate()<=10)items.unshift({tag:"每月",cls:"p-warn",text:`復盤：<b>${r}</b> 張「看成效」卡還沒填結果（專案頁）`})}
   const friends=(()=>{const lm=revMonths().slice().reverse().find(m=>LINE_ACCS.some(k=>n(((S.lineM||{})[k]||{})[m])));return lm?LINE_ACCS.reduce((a,k)=>a+n(((S.lineM||{})[k]||{})[m=lm]),0):0;var m})();
   return `<section class="panel">
    <div class="grid2">
@@ -842,7 +878,7 @@ function home(){
 }
 
 function stores(){
-  const seg=`<div class="seg" role="group" aria-label="切換"><button data-sv="handover" aria-pressed="${storeView==="handover"}">交接確認表</button><button data-sv="todo" aria-pressed="${storeView==="todo"}">各店待辦</button><button data-sv="acc" aria-pressed="${storeView==="acc"}">帳號對照</button></div>`;
+  const seg=`<div class="seg" role="group" aria-label="切換"><button data-sv="handover" aria-pressed="${storeView==="handover"}">交接確認表</button><button data-sv="acc" aria-pressed="${storeView==="acc"}">帳號對照</button></div>`;
   return `<section class="panel"><div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end"><div><h2>門市</h2><p class="hint">${storeView==="handover"?"每家店的建置進度，點格子切換狀態。":storeView==="todo"?"每家店的 Google、LINE、行銷待辦。":"Google 商家和 LINE 官方帳號，各店對應哪個帳號。"}</p></div>${seg}</div>
   ${storeView==="handover"?handover():storeView==="todo"?storeTodos():accounts()}</section>`;
 }
@@ -1306,15 +1342,73 @@ function assetsView(){
   const form=`<form class="add" id="asForm"><select id="as-b">${ASSETS.map(g=>`<option>${g.b}</option>`).join("")}</select><input id="as-n" placeholder="名稱（例：煎餃招牌）" required><input id="as-u" placeholder="貼上連結（雲端硬碟、Canva…）" required><button class="btn" type="submit">新增</button></form>`;
   return `<section class="panel"><div><h2>素材庫</h2><p class="hint">各品牌的 Logo、招牌、QR code。圖片傳給 Claude 會直接放進來；也可以自己貼雲端連結。</p></div><div class="card">${form}</div>${cards}</section>`;
 }
+
+const PJ_ST=["待做","等老闆","製作中","上線","看成效"],PJ_CAT=["LINE","Google","活動","DM","菜單","素材"],PJ_ICON={"待做":"📝","等老闆":"🙋","製作中":"🔧","上線":"✅","看成效":"📊","結束":"📦"};
+let pjCat="全部",pjBrand="全部",pjOpen=null,pjEnd=false,pjMob="製作中";
+const pjShort=id=>{if(id==="all")return "全部門市";const s=S.stores.find(x=>x.id===id);return s?s.brand.replace("滷味","").replace("麻辣拌","").replace("關東煮","").replace("炒泡麵","").replace("韓式","").replace("東北少帥","哨帥")+s.branch.replace("店",""):id};
+const pjWhere=c=>{const sc=c.sc||[];if(!sc.length||sc.includes("all"))return "全部門市";return sc.length>3?sc.length+" 家":sc.map(pjShort).join("、")};
+const pjSince=c=>{const l=(c.log||[]).slice(-1)[0];return l?l[0]:today()};
+const pjMove=(c,st)=>{c.st=st;c.log=c.log||[];c.log.push([today(),st]);if(st==="結束")c.end=today()};
+const pjMatch=c=>(pjCat==="全部"||c.cat===pjCat)&&(pjBrand==="全部"||(c.sc||[]).includes("all")||!(c.sc||[]).length||(c.sc||[]).some(id=>(S.stores.find(s=>s.id===id)||{}).brand===pjBrand));
+function pjCard(c){
+  const open=pjOpen===c.id,d=-daysTo(pjSince(c)),i=PJ_ST.indexOf(c.st);
+  const f=(k,l,ph)=>`<label class="pj-f"><span>${l}</span><input data-pjf="${k}" data-pid="${c.id}" value="${esc(c[k]||"")}" placeholder="${ph||""}"></label>`;
+  const ed=open?`<div class="pj-ed">
+   <div class="pj-mv">${i>0?`<button class="btn ghost" data-pjm="${c.id}" data-to="${PJ_ST[i-1]}">← ${PJ_ST[i-1]}</button>`:""}${i>=0&&i<PJ_ST.length-1?`<button class="btn" data-pjm="${c.id}" data-to="${PJ_ST[i+1]}">${PJ_ST[i+1]} →</button>`:""}${c.st==="看成效"||c.st==="上線"?`<button class="btn ghost" data-pjm="${c.id}" data-to="結束">結束歸檔</button>`:""}${c.st==="結束"?`<button class="btn ghost" data-pjm="${c.id}" data-to="看成效">拿回看成效</button>`:""}</div>
+   ${f("t","標題")}${f("next","下一步","例：送印、問店長")}${f("note","備註")}
+   ${["上線","看成效","結束"].includes(c.st)?`<div class="pj-rv"><b>復盤</b>${f("cost","花費","例：$600 印刷")}${f("result","結果","例：兌換 42 份、好友 +80")}${f("again","下次","再做／調整後再做／不做")}</div>`:""}
+   <div class="pj-log">${(c.log||[]).map(([dt,st])=>`${fmtD(dt)} ${st}`).join(" → ")}</div>
+   <button class="btn ghost" data-pjdel="${c.id}" style="font-size:.74rem;padding:2px 8px;justify-self:start;color:var(--bad)">刪除這張</button></div>`:"";
+  return `<div class="pj-c${open?" open":""}"><div class="pj-h" data-pjo="${c.id}" role="button" tabindex="0"><b>${esc(c.t)}</b><div><span class="pill pj-${esc(c.cat)}">${esc(c.cat)}</span> <span class="note">${esc(pjWhere(c))}</span></div>${c.next?`<div class="pj-n">下一步：${esc(c.next)}</div>`:""}${c.st==="看成效"&&!c.result?`<div class="pj-n" style="color:var(--bad)">待復盤：填結果</div>`:""}${c.result&&!open?`<div class="pj-n">結果：${esc(c.result)}</div>`:""}<div class="pj-d">${d>0?`在這欄 ${d} 天`:"今天移過來"}</div></div>${ed}</div>`;
+}
+function proj(){
+  const seg=`<div class="seg" role="group" style="flex-wrap:wrap">${[["board","看板"],["camp","活動"],["mtg","會議紀錄"],["decide","決策表"],["plan","行銷方案"],["track","成效追蹤"]].map(([k,l])=>`<button style="white-space:nowrap" data-pv="${k}" aria-pressed="${projV===k}">${l}</button>`).join("")}</div>`;
+  if(projV!=="board"){const body=projV==="camp"?campaign():projV==="mtg"?mtgView():projV==="decide"?decide():projV==="plan"?planView():trackView();return `<div style="margin-top:20px">${seg}</div>${body}`}
+  S.proj=S.proj||[];
+  const L=S.proj.filter(pjMatch),live=L.filter(c=>c.st!=="結束"),ended=L.filter(c=>c.st==="結束").sort((a,b)=>(b.end||"").localeCompare(a.end||""));
+  const chips=["全部",...PJ_CAT].map(v=>`<button class="chip ${pjCat===v?"":"off2"}" data-pjc="${v}">${v} ${v==="全部"?S.proj.filter(c=>c.st!=="結束").length:S.proj.filter(c=>c.st!=="結束"&&c.cat===v).length}</button>`).join("");
+  const bsel=`<select id="pj-b" aria-label="門市">${["全部",...BRANDS.map(g=>g.b)].map(b=>`<option ${pjBrand===b?"selected":""} value="${b}">${b==="全部"?"全部門市":b}</option>`).join("")}</select>`;
+  const narrow=window.matchMedia&&matchMedia("(max-width:700px)").matches;
+  const mseg=narrow?`<div class="pj-mseg">${PJ_ST.map(st=>`<button data-pjs="${st}" aria-pressed="${pjMob===st}">${PJ_ICON[st]} ${st} ${live.filter(c=>c.st===st).length}</button>`).join("")}</div>`:"";
+  const cols=(narrow?[pjMob]:PJ_ST).map(st=>{const l=live.filter(c=>c.st===st);return `<div class="pj-col"><h3>${PJ_ICON[st]} ${st}<span class="note">${l.length}</span></h3>${l.map(pjCard).join("")||`<p class="note" style="margin:4px">（空）</p>`}</div>`}).join("");
+  const sc=`<option value="all">全部門市</option>${BRANDS.map(g=>`<option value="b:${esc(g.b)}">${esc(g.b)}${g.s.length>1?"（全部分店）":""}</option>`).join("")}${S.stores.map(s=>`<option value="${esc(s.id)}">${esc(pjShort(s.id))}</option>`).join("")}`;
+  const mk=ym();
+  return `<div style="margin-top:20px">${seg}</div><section class="panel">
+  <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-end"><div><h2>專案看板</h2><p class="hint">每件事一張卡，從左往右移。點卡片打開：移欄、寫下一步、填復盤。</p></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn ghost" id="pjWeek">複製週報</button><button class="btn ghost" id="pjMonth">複製 ${+mk.slice(5)} 月成效</button></div></div>
+  <div class="card" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px"><span class="note">分類</span>${chips}<span style="margin-left:auto">${bsel}</span></div>
+  ${mseg}<div class="pj-cols${narrow?" one":""}">${cols}</div>
+  <details class="card"><summary style="cursor:pointer;font-weight:700">新增一張卡</summary><form class="add" id="pjForm" style="margin-top:8px"><input id="pj-t" placeholder="要做的事（例：春節 DM）" required><select id="pj-cat">${PJ_CAT.map(c=>`<option>${c}</option>`).join("")}</select><select id="pj-sc">${sc}</select><select id="pj-st">${PJ_ST.map(s=>`<option>${s}</option>`).join("")}</select><button class="btn" type="submit">新增</button></form></details>
+  <div class="card"><button class="btn ghost" id="pjEnd">${pjEnd?"收起":"顯示"}已結束 ${ended.length} 張</button>${pjEnd?`<div class="pj-endl">${ended.map(pjCard).join("")||`<p class="note">還沒有</p>`}</div>`:""}</div>
+  <p class="note">復盤節奏：每月 5 日把「看成效」的卡填花費、結果、下次，再按「結束歸檔」。月底按「複製成效」就是月報。</p>
+  </section>`;
+}
+function bindProj(){
+  const P=()=>S.proj||[],get=id=>P().find(c=>c.id===id);
+  document.querySelectorAll("[data-pv]").forEach(b=>b.onclick=()=>{projV=b.dataset.pv;try{localStorage.setItem(KEY+"-pv",projV)}catch(e){}render()});
+  document.querySelectorAll("[data-pjc]").forEach(b=>b.onclick=()=>{pjCat=b.dataset.pjc;render()});
+  const bs=$("#pj-b");if(bs)bs.onchange=()=>{pjBrand=bs.value;render()};
+  document.querySelectorAll("[data-pjo]").forEach(h=>{const go=()=>{pjOpen=pjOpen===h.dataset.pjo?null:h.dataset.pjo;render()};h.onclick=go;h.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
+  document.querySelectorAll("[data-pjm]").forEach(b=>b.onclick=()=>{pjMove(get(b.dataset.pjm),b.dataset.to);save();render()});
+  document.querySelectorAll("[data-pjf]").forEach(i=>i.onchange=()=>{const c=get(i.dataset.pid);c[i.dataset.pjf]=i.value.trim();if(!c.t)c.t="（未命名）";save();render()});
+  document.querySelectorAll("[data-pjdel]").forEach(b=>b.onclick=()=>{b.outerHTML=`<span class="note">確定刪除？</span> <button class="btn ghost" id="pjYes">刪除</button>`;$("#pjYes").onclick=()=>{S.proj=P().filter(c=>c.id!==b.dataset.pjdel);pjOpen=null;save();render()}});
+  document.querySelectorAll("[data-pjs]").forEach(b=>b.onclick=()=>{pjMob=b.dataset.pjs;render()});
+  const e=$("#pjEnd");if(e)e.onclick=()=>{pjEnd=!pjEnd;render()};
+  const f=$("#pjForm");if(f)f.onsubmit=ev=>{ev.preventDefault();const v=$("#pj-sc").value,sc=v==="all"?["all"]:v.startsWith("b:")?S.stores.filter(s=>s.brand===v.slice(2)).map(s=>s.id):[v];const st=$("#pj-st").value;S.proj=P();S.proj.push({id:"p"+Date.now(),t:$("#pj-t").value.trim(),cat:$("#pj-cat").value,sc,st,log:[[today(),st]]});save();render()};
+  const cp=(t,b)=>{try{navigator.clipboard.writeText(t)}catch(x){}b.textContent="已複製"};
+  const w=$("#pjWeek");if(w)w.onclick=()=>{const wk=iso(new Date(Date.now()-7*864e5)),L=P().filter(c=>c.st!=="結束");const up=P().filter(c=>(c.log||[]).some(([d,s])=>s==="上線"&&d>=wk));
+    cp(`本週行銷進度\n✅ 上線：${up.map(c=>c.t).join("、")||"（無）"}\n🔧 製作中：${L.filter(c=>c.st==="製作中").map(c=>c.t).join("、")||"（無）"}\n🙋 要請您決定：${L.filter(c=>c.st==="等老闆").map(c=>c.t).join("、")||"（無）"}`,w)};
+  const m=$("#pjMonth");if(m)m.onclick=()=>{const k=ym(),L=P().filter(c=>c.st==="結束"&&(c.end||"").startsWith(k)||c.st==="看成效");
+    cp(`${+k.slice(5)} 月行銷成效\n`+(L.map(c=>`・${c.t}（${pjWhere(c)}）：${c.result||"結果待填"}${c.cost?`；花費 ${c.cost}`:""}${c.again?`；下次 ${c.again}`:""}`).join("\n")||"（本月沒有）"),m)};
+}
 function more(){
-  const opts=[["decide","決策表"],["meeting","會議紀錄"],["plan","行銷方案"],["track","成效追蹤"],["assets","素材庫"],["service","客服紀錄"],["vault","帳號連結"],["backup","備份"]];
+  const opts=[["assets","素材庫"],["service","客服紀錄"],["vault","帳號連結"],["backup","備份"]];
   const seg=`<div class="seg" role="group" aria-label="切換" style="flex-wrap:wrap">${opts.map(([k,l])=>`<button style="white-space:nowrap" data-mv="${k}" aria-pressed="${moreView===k}">${l}</button>`).join("")}</div>`;
   const body=moreView==="decide"?decide():moreView==="meeting"?mtgView():moreView==="plan"?planView():moreView==="track"?trackView():moreView==="assets"?assetsView():moreView==="service"?service():moreView==="vault"?`<section class="panel"><div><h2>帳號連結</h2></div>${vault()}</section>`:`<section class="panel"><div><h2>備份</h2></div>${backup()}</section>`;
   return `<div style="margin-top:20px">${seg}</div>${body}`;
 }
 
-const VIEWS={home,stores,info,campaign,material,video,growth:()=>typeof GOALONLY!=="undefined"&&GOALONLY?`<section class="panel"><div><h2>LINE 會員目標</h2><p class="hint">每個 LINE 帳號的目前人數、目標、需要的速度，以及正在進行的活動</p></div>${lineGoalCard()}</section>`:growth(),more};
-function render(){$("#main").innerHTML=VIEWS[tab]();bind()}
+const VIEWS={home,proj,stores,info,campaign,material,video,growth:()=>typeof GOALONLY!=="undefined"&&GOALONLY?`<section class="panel"><div><h2>LINE 會員目標</h2><p class="hint">每個 LINE 帳號的目前人數、目標、需要的速度，以及正在進行的活動</p></div>${lineGoalCard()}</section>`:growth(),more};
+function render(){$("#main").innerHTML=VIEWS[tab]();bind();bindProj()}
 function bind(){
   document.querySelectorAll(".cell[data-k]").forEach(b=>b.onclick=()=>{const s=S.stores[b.dataset.i];s.st[b.dataset.k]=((s.st[b.dataset.k]||0)+1)%4;save();render()});
   document.querySelectorAll("[data-ask]").forEach(i=>i.onchange=()=>{S.stores[i.dataset.ask].ask=i.value.trim();save();render()});
@@ -1404,7 +1498,7 @@ function bind(){
     save();render()});
   const r=$("#reset");if(r)r.onclick=()=>{$("#resetConfirm").innerHTML=`確定清空？ <button class="btn ghost" id="yes">確定</button>`;$("#yes").onclick=()=>{S=seed();save();render()}};
 }
-{const v=(new URLSearchParams(location.search).get("v")||location.hash.slice(1));if(["decide","meeting","plan","track","assets","service","vault"].includes(v)){tab="more";moreView=v}}
+{const v=(new URLSearchParams(location.search).get("v")||location.hash.slice(1));if(["assets","service","vault"].includes(v)){tab="more";moreView=v}if(["decide","meeting","plan","track","board","camp"].includes(v)){tab="proj";projV=v==="meeting"?"mtg":v}}
 var GOALONLY=false;{const v=(new URLSearchParams(location.search).get("v")||location.hash.slice(1));if(v==="goal"){tab="growth";GOALONLY=true}}
 renderTabs();render();renderGoal();
 </script>
