@@ -268,7 +268,7 @@ form.add{gap:6px}
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <h1>門市行銷中控台 <span class="ver" title="每次更新都會換號碼">v109</span></h1>
+      <h1>門市行銷中控台 <span class="ver" title="每次更新都會換號碼">v110</span></h1>
       <p>7 個品牌・11 家門市｜LINE 會員、Google 商家、活動、物料。</p>
     </div>
     <div class="goal" aria-live="polite">
@@ -764,6 +764,7 @@ if(!S.v1205c){(S.proj||[]).forEach(c=>{const D="2026-12-05",end=n=>{c.st="結束
   else if(c.t.startsWith("紅茶 12 月基茶月")){c.t="紅茶 12 月活動進行中（基茶月）";c.next="月底結束"}
   else if(c.t.startsWith("加好友送蔬菜")){c.t="加好友送蔬菜（進行中）"}});
  S.v1205c=1}
+if(!S.v1206a){S.proj=S.proj||[];S.proj.push({id:"pbc",t:"預約群發要一起改的事（攢著，下次一次改）",cat:"LINE",sc:["紅茶大苑-國鼎店","紅茶大苑-壽昌店","紅茶大苑-龍安店","拾串關東煮-龍安店","東北少帥麻辣拌-龍安店"],st:"待做",next:"每月 25 號檢查群發時，改當月那一則",note:"① 受眾：黑名單、操作人員選「不包含」｜② 勾「允許傳送至部分對象」｜③ 最下面加選單宣導：紅茶「👇 點下方選單：看本月優惠、營業時間，還能直接線上點餐」；龍安「👇 點下方選單的店名：看那家的優惠、營業時間和訂餐方式」｜④ 確認年份日期｜有新的要改就加在這裡",log:[["2026-12-06","待做"]]});S.v1206a=1}
 if(!S.v1204a){(S.track||[]).forEach(x=>{if(x.t&&x.t.includes("1 包 $30、2 包 $50"))x.t=x.t.replace("1 包 $30","1 包 $35")});S.v1204a=1}
 if(!S.v1014b){const O="韓式炒泡麵-寶山店",N="韓殿炒泡麵-寶山店";
  S.stores.forEach(st=>{if(st.brand==="韓式炒泡麵")st.brand="韓殿炒泡麵";if(st.id===O)st.id=N});
