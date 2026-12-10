@@ -268,7 +268,7 @@ form.add{gap:6px}
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <h1>門市行銷中控台 <span class="ver" title="每次更新都會換號碼">v111</span></h1>
+      <h1>門市行銷中控台 <span class="ver" title="每次更新都會換號碼">v112</span></h1>
       <p>7 個品牌・11 家門市｜LINE 會員、Google 商家、活動、物料。</p>
     </div>
     <div class="goal" aria-live="polite">
@@ -869,6 +869,7 @@ function home(){
    if(pleft&&day>=25)items.unshift({tag:"每月",cls:day>=ld-1?"p-bad":"p-warn",text:`25 號起：檢查 LINE 預約群發有沒有排好（${ld} 號發）：${+nk.slice(5)} 月活動「${rotFor(nk)[0]} $${rotFor(nk)[1]}」，還有 <b>${pleft}</b> 個帳號（文案在 專案 → 活動）`});}
   {const day=new Date().getDate(),k=ym(),pk=(()=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-1);return ym(d)})();
    const lineMiss=LINE_ACCS.filter(a=>!(((S.lineM||{})[a]||{})[k])).length;
+   if(day>=8&&day<=10)items.unshift({tag:"每月",cls:day===10?"p-bad":"p-warn",text:`10 號給老闆月報：專案 → 看板 →「複製月報」，貼到 LINE（先填好營業額、好友數、看成效卡的結果）`});
    if(day<=7&&lineMiss)items.unshift({tag:"每月",cls:day>3?"p-bad":"p-warn",text:`記 ${+k.slice(5)} 月 LINE 好友數：還有 <b>${lineMiss}</b> 個帳號沒填（成長頁；manager.line.biz 帳號列表看得到）`});
    const revMiss=pk>="2026-11"?S.stores.filter(st=>!(((S.rev||{})[st.id]||{})[pk])).length:0;
    if(day<=10&&revMiss)items.unshift({tag:"每月",cls:day>5?"p-bad":"p-warn",text:`填 ${+pk.slice(5)} 月營業額：還有 <b>${revMiss}</b> 家（成長頁）`});}
@@ -1396,12 +1397,12 @@ function proj(){
   const sc=`<option value="all">全部門市</option>${BRANDS.map(g=>`<option value="b:${esc(g.b)}">${esc(g.b)}${g.s.length>1?"（全部分店）":""}</option>`).join("")}${S.stores.map(s=>`<option value="${esc(s.id)}">${esc(pjShort(s.id))}</option>`).join("")}`;
   const mk=ym();
   return `<div style="margin-top:20px">${seg}</div><section class="panel">
-  <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-end"><div><h2>專案看板</h2><p class="hint">每件事一張卡，從左往右移。點卡片打開：移欄、寫下一步、填復盤。</p></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn ghost" id="pjWeek">複製週報</button><button class="btn ghost" id="pjMonth">複製 ${+mk.slice(5)} 月成效</button></div></div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-end"><div><h2>專案看板</h2><p class="hint">每件事一張卡，從左往右移。點卡片打開：移欄、寫下一步、填復盤。</p></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn ghost" id="pjWeek">複製週報</button><button class="btn" id="pjRep">複製月報（10 號給老闆）</button><button class="btn ghost" id="pjMonth">複製 ${+mk.slice(5)} 月成效</button></div></div>
   <div class="card" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px"><span class="note">分類</span>${chips}<span style="margin-left:auto">${bsel}</span></div>
   ${mseg}<div class="pj-cols${narrow?" one":""}">${cols}</div>
   <details class="card"><summary style="cursor:pointer;font-weight:700">新增一張卡</summary><form class="add" id="pjForm" style="margin-top:8px"><input id="pj-t" placeholder="要做的事（例：春節 DM）" required><select id="pj-cat">${PJ_CAT.map(c=>`<option>${c}</option>`).join("")}</select><select id="pj-sc">${sc}</select><select id="pj-st">${PJ_ST.map(s=>`<option>${s}</option>`).join("")}</select><button class="btn" type="submit">新增</button></form></details>
   <div class="card"><button class="btn ghost" id="pjEnd">${pjEnd?"收起":"顯示"}已結束 ${ended.length} 張</button>${pjEnd?`<div class="pj-endl">${ended.map(pjCard).join("")||`<p class="note">還沒有</p>`}</div>`:""}</div>
-  <p class="note">復盤節奏：每月 5 日把「看成效」的卡填花費、結果、下次，再按「結束歸檔」。月底按「複製成效」就是月報。</p>
+  <p class="note">復盤節奏：每月 5 日把「看成效」的卡填花費、結果、下次，再按「結束歸檔」。每月 10 號按「複製月報」傳給老闆。</p>
   </section>`;
 }
 function bindProj(){
@@ -1420,6 +1421,14 @@ function bindProj(){
   const cp=(t,b)=>{try{navigator.clipboard.writeText(t)}catch(x){}b.textContent="已複製"};
   const w=$("#pjWeek");if(w)w.onclick=()=>{const wk=iso(new Date(Date.now()-7*864e5)),L=P().filter(c=>c.st!=="結束");const up=P().filter(c=>(c.log||[]).some(([d,s])=>s==="上線"&&d>=wk));
     cp(`本週行銷進度\n✅ 上線：${up.map(c=>c.t).join("、")||"（無）"}\n🔧 製作中：${L.filter(c=>c.st==="製作中").map(c=>c.t).join("、")||"（無）"}\n🙋 要請您決定：${L.filter(c=>c.st==="等老闆").map(c=>c.t).join("、")||"（無）"}`,w)};
+  const rp=$("#pjRep");if(rp)rp.onclick=()=>{const mo=o=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+o);return ym(d)};const k=mo(0),pk=mo(-1),ppk=mo(-2),M=x=>+x.slice(5);
+    const done=P().filter(c=>(c.log||[]).some(([d,s])=>(s==="上線"||s==="結束")&&d.startsWith(pk))||(c.end||"").startsWith(pk));
+    const fr=mk=>LINE_ACCS.reduce((a,x)=>a+n(((S.lineM||{})[x]||{})[mk]),0),f1=fr(k),f0=fr(pk);
+    const rv=mk=>S.stores.reduce((a,st)=>a+n(((S.rev||{})[st.id]||{})[mk]),0),r1=rv(pk),r0=rv(ppk),rb=rv("2026-10");
+    const pc=(a,b)=>b?` (${a>=b?"+":""}${Math.round((a-b)/b*100)}%)`:"";
+    const res=done.filter(c=>c.result).map(c=>`・${c.t}：${c.result}${c.cost?`（花費 ${c.cost}）`:""}`);
+    const L=P().filter(c=>c.st!=="結束"),ls=st=>L.filter(c=>c.st===st).map(c=>`・${c.t}`).join("\n")||"・（無）";
+    cp(`${M(pk)} 月行銷月報\n\n一、上月做了什麼\n${done.map(c=>`・${c.t}（${pjWhere(c)}）`).join("\n")||"・（無）"}\n\n二、成效\n・LINE 好友：${f1||"待填"}${f1&&f0?`，比上月 ${f1-f0>=0?"+":""}${f1-f0}`:""}\n・營業額：${r1?r1.toLocaleString():"待填"}${r1?`，比 ${M(ppk)} 月${pc(r1,r0)}`:""}${r1&&rb&&pk!=="2026-10"?`，比 10 月基準${pc(r1,rb)}`:""}\n${res.join("\n")||"・活動結果待填"}\n\n三、這個月\n製作中：\n${ls("製作中")}\n要請您決定：\n${ls("等老闆")}`,rp)};
   const m=$("#pjMonth");if(m)m.onclick=()=>{const k=ym(),L=P().filter(c=>c.st==="結束"&&(c.end||"").startsWith(k)||c.st==="看成效");
     cp(`${+k.slice(5)} 月行銷成效\n`+(L.map(c=>`・${c.t}（${pjWhere(c)}）：${c.result||"結果待填"}${c.cost?`；花費 ${c.cost}`:""}${c.again?`；下次 ${c.again}`:""}`).join("\n")||"（本月沒有）"),m)};
 }
